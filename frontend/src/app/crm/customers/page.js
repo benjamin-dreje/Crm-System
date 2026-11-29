@@ -70,14 +70,14 @@ export default function CustomersPage() {
     try {
       setErrorMessage("");
 
-      if (!formData.firstName?.trim() || !formData.lastName?.trim()) {
+      if (!customer.firstName?.trim() || !customer.lastName?.trim()) {
         setErrorMessage("First Name and Last Name are required.");
         return;
       }
 
       if (
-        !formData.email?.trim() ||
-        !/^\S+@\S+\.\S+$/.test(formData.email.trim())
+        !customer.email?.trim() ||
+        !/^\S+@\S+\.\S+$/.test(customer.email.trim())
       ) {
         setErrorMessage(
           "Invalid email address. Please enter a valid email (e.g. example@gmail.com).",
@@ -85,12 +85,12 @@ export default function CustomersPage() {
         return;
       }
 
-      if (!/^\d{9}$/.test(formData.idNumber?.trim() || "")) {
+      if (!/^\d{9}$/.test(customer.idNumber?.trim() || "")) {
         setErrorMessage("ID Number must contain exactly 9 digits.");
         return;
       }
 
-      if (!/^\d{10}$/.test(formData.phone?.trim() || "")) {
+      if (!/^\d{10}$/.test(customer.phone?.trim() || "")) {
         setErrorMessage("Phone must contain exactly 10 digits.");
         return;
       }

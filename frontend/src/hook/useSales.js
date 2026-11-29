@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { salesApi } from "../api/salesApi";
 
-export function useSales() {
+export function useSales({ enabled = true } = {}) {
   // שליפת כל המכירות מהדאטה-בייס
   const salesQuery = useQuery({
     queryKey: ["sales"],
     queryFn: salesApi.getAll,
-    // אופציונלי: אם אתה רוצה שהנתונים יתרעננו אוטומטית בכל דקה בגלל שמדובר במכירות בזמן אמת
-    refetchInterval: 1000 * 60,
+    enabled,
+    refetchInterval: enabled ? 1000 * 60 : false,
   });
 
   return {

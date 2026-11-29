@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useActivitiesAnalytics } from "../../hook/useActivities";
+import { useAuth } from "../../hook/useAuth";
 import { useSales } from "../../hook/useSales";
 import Loading from "./component/loading/loading";
 
@@ -64,7 +65,13 @@ function buildSalesTrendFallback(sales) {
     .map(([date, amount]) => ({ date, sales: amount, leads: 0 }));
 }
 
-function buildTrendChartData(trends, startDate, endDate, hasLeadHistory) {
+function buildTrendChartData(
+  trends,
+  startDate,
+  endDate,
+  hasLeadHistory,
+  canViewSales,
+) {
   const selectedTrends = trends.filter(
     ({ date }) => date >= startDate && date <= endDate,
   );
@@ -114,8 +121,10 @@ function buildTrendChartData(trends, startDate, endDate, hasLeadHistory) {
     );
   });
 
-  const datasets = [
-    {
+  const datasets = [];
+
+  if (canViewSales) {
+    datasets.push({
       label: "Sales ($)",
       data: sortedBuckets.map(([, bucket]) => bucket.sales),
       yAxisID: "sales",
@@ -142,8 +151,8 @@ function buildTrendChartData(trends, startDate, endDate, hasLeadHistory) {
       pointBackgroundColor: "#ffffff",
       pointBorderColor: "#3b82f6",
       pointBorderWidth: 2,
-    },
-  ];
+    });
+  }
 
   if (hasLeadHistory) {
     datasets.push({
@@ -175,13 +184,20 @@ function formatCurrency(value) {
 }
 
 export default function HomeCrm() {
+  const { user } = useAuth();
+  const canViewSales =
+    String(user?.role || "")
+      .toLowerCase()
+      .trim() === "admin";
   const {
     globalStatusData,
     isLoadingGlobalStatus,
     isErrorGlobalStatus,
     refetchGlobalStatus,
   } = useActivitiesAnalytics();
-  const { sales, isLoadingSales, isErrorSales, error: salesError } = useSales();
+  const { sales, isLoadingSales, isErrorSales, error: salesError } = useSales({
+    enabled: canViewSales,
+  });
   const [selectedPeriod, setSelectedPeriod] = useState("month");
   const [customStartDate, setCustomStartDate] = useState(
     getStartOfCurrentMonth,
@@ -190,7 +206,8 @@ export default function HomeCrm() {
     getUtcDateKey(new Date()),
   );
 
-  const isLoading = isLoadingGlobalStatus || isLoadingSales;
+  const isLoading =
+    isLoadingGlobalStatus || (canViewSales && isLoadingSales);
   const analytics = globalStatusData?.analytics || {
     totalLeads: 0,
     newLeads: 0,
@@ -203,13 +220,19 @@ export default function HomeCrm() {
     difference: { amount: 0, percentage: 0 },
   };
   const trends = globalStatusData?.trends || EMPTY_TRENDS;
-  const salesRows = sales?.allSales || EMPTY_TRENDS;
+  const salesRows = canViewSales
+    ? sales?.allSales || EMPTY_TRENDS
+    : EMPTY_TRENDS;
   const hasLeadHistory = trends.length > 0;
   const salesTrend = useMemo(
     () => buildSalesTrendFallback(salesRows),
     [salesRows],
   );
-  const chartTrends = hasLeadHistory ? trends : salesTrend;
+  const chartTrends = hasLeadHistory
+    ? trends
+    : canViewSales
+      ? salesTrend
+      : EMPTY_TRENDS;
   const latestTrendDate =
     trends[trends.length - 1]?.date || getUtcDateKey(new Date());
   const earliestTrendDate = chartTrends[0]?.date || getStartOfCurrentMonth();
@@ -243,8 +266,9 @@ export default function HomeCrm() {
         selectedDateRange.start,
         selectedDateRange.end,
         hasLeadHistory,
+        canViewSales,
       ),
-    [chartTrends, selectedDateRange, hasLeadHistory],
+    [chartTrends, selectedDateRange, hasLeadHistory, canViewSales],
   );
   const hasChartActivity = trendChartData.datasets.some((dataset) =>
     dataset.data.some((value) => Number(value) > 0),
@@ -299,6 +323,7 @@ export default function HomeCrm() {
           },
         },
         sales: {
+          display: canViewSales,
           type: "linear",
           position: "left",
           beginAtZero: true,
@@ -334,7 +359,7 @@ export default function HomeCrm() {
         },
       },
     }),
-    [hasLeadHistory],
+    [hasLeadHistory, canViewSales],
   );
 
   const isPositiveGrowth = salesAnalytics.difference.percentage >= 0;
@@ -444,9 +469,14 @@ export default function HomeCrm() {
       {!isLoading && !isErrorGlobalStatus && (
         <>
           <section className="dashboard-overview-section">
-            <h2 className="section-title">Sales View</h2>
-            <div className="dashboard-overview-grid">
-              <div className="analytics-card closed sales-total-card">
+            {canViewSales && <h2 className="section-title">Sales View</h2>}
+            <div
+              className={`dashboard-overview-grid ${
+                canViewSales ? "" : "employee-dashboard-overview"
+              }`}
+            >
+              {canViewSales && (
+                <div className="analytics-card closed sales-total-card">
                 <div className="analytics-card-header">
                   <p className="analytics-title">Total Sales</p>
                   <div className="analytics-icon-wrapper">
@@ -594,17 +624,19 @@ export default function HomeCrm() {
                     </svg>
                   </>
                 )}
-              </div>
+                </div>
+              )}
 
               <div className="dashboard-side-content">
-                {isErrorSales ? (
-                  <div className="analytics-status-box error sales-error-box">
-                    <span>
-                      {salesError?.message || "Unable to load sales data"}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="sales-supporting-metrics">
+                {canViewSales &&
+                  (isErrorSales ? (
+                    <div className="analytics-status-box error sales-error-box">
+                      <span>
+                        {salesError?.message || "Unable to load sales data"}
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="sales-supporting-metrics">
                     <div className="analytics-card total">
                       <div className="analytics-card-header">
                         <p className="analytics-title">
@@ -708,8 +740,8 @@ export default function HomeCrm() {
                         </span>
                       </div>
                     </div>
-                  </div>
-                )}
+                    </div>
+                  ))}
 
                 <section className="lead-status-section">
                   <h2 className="section-title">Lead Status</h2>
@@ -857,7 +889,11 @@ export default function HomeCrm() {
             )}
 
             <div className="trend-chart-card">
-              <h3 className="chart-title">Sales &amp; Lead Volume Over Time</h3>
+              <h3 className="chart-title">
+                {canViewSales
+                  ? "Sales & Lead Volume Over Time"
+                  : "Lead Volume Over Time"}
+              </h3>
               {!hasLeadHistory && salesTrend.length > 0 && (
                 <p className="chart-data-notice">
                   Lead history is not available from the active API yet.
@@ -874,7 +910,9 @@ export default function HomeCrm() {
                 </div>
               ) : (
                 <div className="chart-empty-state">
-                  No sales or lead activity in this date range.
+                  {canViewSales
+                    ? "No sales or lead activity in this date range."
+                    : "No lead activity in this date range."}
                 </div>
               )}
             </div>

@@ -30,24 +30,27 @@ export const getCustomersByStatus = async (req, res) => {
     const trendStart = new Date(
       Date.UTC(todayUtc.getUTCFullYear(), todayUtc.getUTCMonth() - 11, 1),
     );
+    const canViewSales = req.user?.role === "admin";
 
     const [salesByDate, leadsByDate] = await Promise.all([
-      Sale.aggregate([
-        { $match: { createdAt: { $gte: trendStart, $lte: now } } },
-        {
-          $group: {
-            _id: {
-              $dateToString: {
-                format: "%Y-%m-%d",
-                date: "$createdAt",
-                timezone: "UTC",
+      canViewSales
+        ? Sale.aggregate([
+            { $match: { createdAt: { $gte: trendStart, $lte: now } } },
+            {
+              $group: {
+                _id: {
+                  $dateToString: {
+                    format: "%Y-%m-%d",
+                    date: "$createdAt",
+                    timezone: "UTC",
+                  },
+                },
+                amount: { $sum: "$amount" },
               },
             },
-            amount: { $sum: "$amount" },
-          },
-        },
-        { $sort: { _id: 1 } },
-      ]),
+            { $sort: { _id: 1 } },
+          ])
+        : [],
       Customer.aggregate([
         { $match: { createdAt: { $gte: trendStart, $lte: now } } },
         {
@@ -69,7 +72,9 @@ export const getCustomersByStatus = async (req, res) => {
     const trendsByDate = new Map();
     const getTrendForDate = (date) => {
       if (!trendsByDate.has(date)) {
-        trendsByDate.set(date, { date, sales: 0, leads: 0 });
+        const trend = { date, leads: 0 };
+        if (canViewSales) trend.sales = 0;
+        trendsByDate.set(date, trend);
       }
 
       return trendsByDate.get(date);

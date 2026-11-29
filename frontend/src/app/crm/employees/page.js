@@ -17,7 +17,11 @@ export default function EmployeesPage() {
     isCreatingUser,
     deleteUser,
   } = useAuth();
-  const { sales, isLoadingSales, isErrorSales } = useSales();
+  const normalizedRole = user?.role?.toLowerCase()?.trim();
+  const isAdmin = normalizedRole === "admin" || normalizedRole === "manager";
+  const { sales, isLoadingSales, isErrorSales } = useSales({
+    enabled: isAdmin,
+  });
 
   // States
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,9 +34,6 @@ export default function EmployeesPage() {
     password: "",
     role: "employee",
   });
-
-  const normalizedRole = user?.role?.toLowerCase()?.trim();
-  const isAdmin = normalizedRole === "admin" || normalizedRole === "manager";
 
   useEffect(() => {
     if (user && !isAdmin) {

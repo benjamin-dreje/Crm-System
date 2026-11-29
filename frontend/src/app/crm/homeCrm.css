@@ -144,6 +144,14 @@
   align-items: stretch;
 }
 
+.employee-dashboard-overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.employee-dashboard-overview .dashboard-side-content {
+  grid-template-rows: 1fr;
+}
+
 .dashboard-side-content {
   display: grid;
   min-width: 0;
