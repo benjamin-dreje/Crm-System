@@ -6,6 +6,7 @@ import userRoutes from "./router/userRouter.js";
 import customerRoutes from "./router/costomersRouter.js";
 import activityRouter from "./router/activityRouter.js";
 import saleRouter from "./router/saleRouter.js";
+import meetingRouter from "./router/meetingRouter.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 import connectDB from "./config/connectDb.js";
 
@@ -30,6 +31,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/activities", activityRouter);
 app.use("/api/sales", saleRouter);
+app.use("/api/meetings", meetingRouter);
 
 // Server
 const PORT = process.env.PORT || 5000;

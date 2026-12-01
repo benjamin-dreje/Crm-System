@@ -7,8 +7,10 @@ import {
   createCustomer,
   updateCostomers,
   deleteCustomer,
+  lookupCustomer,
 } from "../controllers/costomersController.js";
 import authAdmin from "../middleware/authAdmin.js";
+import { getCustomerMeetings } from "../controllers/meetingController.js";
 
 const router = express.Router();
 
@@ -17,6 +19,10 @@ router.use(authMiddleware);
 
 // GET /customers/ - קבלת כל הלקוחות מהדאטה-בייס
 router.get("/", getCoustomers);
+
+// GET /customers/lookup?identifier=... - find a customer by phone or ID number
+router.get("/lookup", lookupCustomer);
+router.get("/:customerId/meetings", getCustomerMeetings);
 
 // GET /customers/:id - קבלת לקוח ספציפי לפי ה-ID מה-URL
 router.get("/:id", getCoustomersById);

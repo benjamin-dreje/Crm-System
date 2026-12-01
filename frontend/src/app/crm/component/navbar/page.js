@@ -87,6 +87,21 @@ export default function Navbar() {
             </Link>
           </li>
 
+          <li>
+            <Link
+              href="/crm/meetings"
+              onClick={() => setIsOpen(false)}
+              className={`menu-link ${
+                pathname.startsWith("/crm/meetings") ? "active" : ""
+              }`}
+            >
+              <span className="link-icon">
+                <i className="fa-solid fa-calendar-days"></i>
+              </span>
+              <span>Meetings</span>
+            </Link>
+          </li>
+
           {isAdmin && (
             <li>
               <Link

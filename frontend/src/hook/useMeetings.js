@@ -1,0 +1,97 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { meetingsApi } from "../api/meetingsApi";
+
+export function useMeetings() {
+  const query = useQuery({
+    queryKey: ["meetings"],
+    queryFn: meetingsApi.getAll,
+  });
+
+  return {
+    meetings: query.data?.meetings || [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+
+export function useMeeting(id) {
+  const query = useQuery({
+    queryKey: ["meeting", id],
+    queryFn: () => meetingsApi.getById(id),
+    enabled: !!id,
+  });
+
+  return {
+    meeting: query.data?.meeting,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+
+export function useCustomerMeetings(customerId) {
+  const query = useQuery({
+    queryKey: ["customerMeetings", customerId],
+    queryFn: () => meetingsApi.getByCustomerId(customerId),
+    enabled: !!customerId,
+  });
+
+  return {
+    meetings: query.data?.meetings || [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+
+export function useCreateMeeting() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: meetingsApi.create,
+    onSuccess: async (_data, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["meetings"] }),
+        queryClient.invalidateQueries({ queryKey: ["customerMeetings"] }),
+      ]);
+      if (variables.customer) {
+        await queryClient.invalidateQueries({
+          queryKey: ["customerMeetings", variables.customer],
+        });
+      }
+    },
+  });
+
+  return {
+    createMeeting: mutation.mutateAsync,
+    isCreating: mutation.isPending,
+    error: mutation.error,
+  };
+}
+
+export function useUpdateMeeting() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: meetingsApi.update,
+    onSuccess: async (_data, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["meetings"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["meeting", variables.id],
+        }),
+        queryClient.invalidateQueries({ queryKey: ["customerMeetings"] }),
+      ]);
+    },
+  });
+
+  return {
+    updateMeeting: mutation.mutateAsync,
+    isUpdating: mutation.isPending,
+    error: mutation.error,
+  };
+}

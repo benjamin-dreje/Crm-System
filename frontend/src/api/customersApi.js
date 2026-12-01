@@ -18,6 +18,16 @@ export const customersApi = {
     return data;
   },
 
+  lookup: async (identifier) => {
+    const res = await fetch(
+      `${BASE_URL}/customers/lookup?identifier=${encodeURIComponent(identifier)}`,
+      { credentials: "include" },
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Failed to find customer");
+    return data.customer;
+  },
+
   create: async (customerData) => {
     const res = await fetch(`${BASE_URL}/customers/create`, {
       method: "POST",

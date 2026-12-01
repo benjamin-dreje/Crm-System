@@ -28,7 +28,7 @@
 .customer-info-section {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 20px;
 }
 
 /* Save Button */
@@ -396,6 +396,181 @@ table.activity-table th {
   text-align: center;
   padding: 30px;
   color: #94a3b8;
+}
+
+.customer-meetings-section {
+  padding: 20px 24px;
+  border: 1px solid #e4e9f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px #0000000f;
+}
+
+.customer-meetings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.customer-meetings-header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.35rem;
+}
+
+.customer-meeting-create {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.customer-meeting-create:hover {
+  background: #1d4ed8;
+}
+
+.customer-meeting-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.customer-meeting-view {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d5deea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.customer-meeting-view:hover {
+  border-color: #9fb3cc;
+  background: #f8fafc;
+}
+
+.customer-next-meeting-area {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+}
+
+.customer-next-meeting {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.customer-next-meeting-icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.customer-next-meeting-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.customer-next-meeting-label {
+  color: #111827;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.customer-next-meeting-details time {
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.customer-next-meeting-details p {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.customer-next-meeting-details p span {
+  color: #475569;
+  font-weight: 600;
+}
+
+.customer-meeting-creator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.customer-meeting-avatar {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.customer-meetings-empty {
+  width: 100%;
+  color: #64748b;
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.customer-meetings-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .customer-meetings-section {
+    padding: 18px;
+  }
+
+  .customer-meetings-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .customer-meeting-actions,
+  .customer-meeting-actions a {
+    width: 100%;
+  }
+
+  .customer-next-meeting-details time {
+    font-size: 1rem;
+  }
+
+  .customer-meetings-empty {
+    text-align: center;
+  }
 }
 
 .status-badge.closed_won {

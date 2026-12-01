@@ -1,12 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Loading from "../../component/loading/loading";
 import { useParams } from "next/navigation";
 import { useCustomers } from "../../../../hook/useCustomers";
 import "./customer.css";
 import TableActivity from "../../component/tableactivity/page";
 import { useActivities } from "../../../../hook/useActivities";
+import { useCustomerMeetings } from "../../../../hook/useMeetings";
+import Link from "next/link";
+
+const formatMeetingDate = (value) =>
+  new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(new Date(value));
 
 export default function CustomerPage() {
   const { id } = useParams();
@@ -17,10 +30,17 @@ export default function CustomerPage() {
   const { activities, count, addActivity, isAddingActivity } = useActivities(
     customer?._id,
   );
+  const {
+    meetings,
+    isLoading: isLoadingMeetings,
+    isError: isMeetingsError,
+    error: meetingsError,
+  } = useCustomerMeetings(customer?._id);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [currentTime, setCurrentTime] = useState(null);
 
   // States חדשים לטיפול בהוספת Activity בלבד
   const [showAddActivity, setShowAddActivity] = useState(false);
@@ -29,11 +49,31 @@ export default function CustomerPage() {
     notes: "",
   });
 
+  useEffect(() => {
+    const updateTime = () => setCurrentTime(Date.now());
+    const initialUpdate = window.setTimeout(updateTime, 0);
+    const interval = window.setInterval(updateTime, 60_000);
+
+    return () => {
+      window.clearTimeout(initialUpdate);
+      window.clearInterval(interval);
+    };
+  }, []);
+
   if (isLoadingDetail) return <Loading />;
 
   if (!customer) {
     return <div className="not-found">Customer not found</div>;
   }
+
+  const nextMeeting = meetings
+    .filter(
+      (meeting) =>
+        meeting.status === "scheduled" &&
+        currentTime !== null &&
+        new Date(meeting.date).getTime() > currentTime,
+    )
+    .sort((first, second) => new Date(first.date) - new Date(second.date))[0];
 
   const handleEdit = () => {
     setFormData({
@@ -343,6 +383,67 @@ export default function CustomerPage() {
             </div>
           </div>
         </div>
+
+        <section className="customer-meetings-section">
+          <div className="customer-meetings-header">
+            <h2>Meetings</h2>
+            <div className="customer-meeting-actions">
+              <Link
+                className="customer-meeting-create"
+                href={`/crm/customer/${customer._id}/meetings/new`}
+              >
+                <span aria-hidden="true">+</span>
+                Schedule Appointment
+              </Link>
+              <Link
+                className="customer-meeting-view"
+                href={`/crm/customer/${customer._id}/meetings`}
+              >
+                View All Meetings
+              </Link>
+            </div>
+          </div>
+          <div className="customer-next-meeting-area">
+            {isLoadingMeetings || currentTime === null ? (
+              <p className="customer-meetings-empty">
+                Loading upcoming meetings...
+              </p>
+            ) : isMeetingsError ? (
+              <p className="customer-meetings-empty customer-meetings-error">
+                {meetingsError?.message || "Failed to load upcoming meetings."}
+              </p>
+            ) : nextMeeting ? (
+              <div className="customer-next-meeting">
+                <span className="customer-next-meeting-icon" aria-hidden="true">
+                  <i className="fa-solid fa-calendar-days"></i>
+                </span>
+                <div className="customer-next-meeting-details">
+                  <span className="customer-next-meeting-label">
+                    Next Meeting:
+                  </span>
+                  <time dateTime={nextMeeting.date}>
+                    {formatMeetingDate(nextMeeting.date)}
+                  </time>
+                  <p>
+                    <span>Topic:</span> {nextMeeting.subject}
+                  </p>
+                  {nextMeeting.createdBy?.name && (
+                    <div className="customer-meeting-creator">
+                      <span className="customer-meeting-avatar" aria-hidden="true">
+                        {nextMeeting.createdBy.name.charAt(0).toUpperCase()}
+                      </span>
+                      <span>{nextMeeting.createdBy.name}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <p className="customer-meetings-empty">
+                No upcoming meetings scheduled.
+              </p>
+            )}
+          </div>
+        </section>
 
         <div className="customer-activities">
           <div className="header-activity">

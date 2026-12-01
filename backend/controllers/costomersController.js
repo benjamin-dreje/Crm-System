@@ -43,6 +43,31 @@ export const getCoustomersById = async (req, res) => {
   }
 };
 
+export const lookupCustomer = async (req, res) => {
+  try {
+    const identifier =
+      typeof req.query.identifier === "string" ? req.query.identifier.trim() : "";
+
+    if (!/^\d+$/.test(identifier)) {
+      return res.status(400).json({
+        message: "A numeric phone number or ID number is required",
+      });
+    }
+
+    const customer = await Customer.findOne({
+      $or: [{ phone: identifier }, { idNumber: identifier }],
+    });
+
+    if (!customer) {
+      return res.status(404).json({ message: "Customer not found" });
+    }
+
+    return res.status(200).json({ customer });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
 // 3. POST /customers/create - יצירת לקוח חדש
 export const createCustomer = async (req, res) => {
   try {
