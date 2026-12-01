@@ -9,7 +9,7 @@ export const getCustomersByStatus = async (req, res) => {
     const closedLeads = await Customer.find({ status: "closed_won" }).sort({
       updatedAt: -1,
     });
-    console.log("TOTAL CUSTOMERS IN DB:", await Customer.countDocuments({}));
+    // console.log("TOTAL CUSTOMERS IN DB:", await Customer.countDocuments({}));
 
     const newLeads = await Customer.find({
       $or: [

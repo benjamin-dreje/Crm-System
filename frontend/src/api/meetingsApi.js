@@ -20,8 +20,9 @@ const readResponse = async (res, fallbackMessage) => {
 };
 
 export const meetingsApi = {
-  getAll: async () => {
-    const res = await fetch(`${BASE_URL}/meetings`, {
+  getAll: async ({ mineOnly = false } = {}) => {
+    const query = mineOnly ? "?mine=true" : "";
+    const res = await fetch(`${BASE_URL}/meetings${query}`, {
       credentials: "include",
     });
     return readResponse(res, "Failed to fetch meetings");

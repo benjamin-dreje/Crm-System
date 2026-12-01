@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Loading from "../component/loading/loading";
 import { useMeetings } from "../../../hook/useMeetings";
@@ -7,7 +8,10 @@ import MeetingSchedule from "./MeetingSchedule";
 import "./meetings.css";
 
 export default function MeetingsPage() {
-  const { meetings, isLoading, isError, error, refetch } = useMeetings();
+  const [mineOnly, setMineOnly] = useState(false);
+  const { meetings, isLoading, isError, error, refetch } = useMeetings({
+    mineOnly,
+  });
 
   if (isLoading) return <Loading />;
 
@@ -15,10 +19,22 @@ export default function MeetingsPage() {
     <div className="meetings-page customer-meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>Meetings</h1>
-          <p>Manage your customer meetings and upcoming schedule.</p>
+          <h1>{mineOnly ? "My Meetings" : "Meetings"}</h1>
+          <p>
+            {mineOnly
+              ? "Your upcoming customer meetings."
+              : "Manage your customer meetings and upcoming schedule."}
+          </p>
         </div>
         <div className="meeting-header-actions">
+          <button
+            className="meeting-secondary-button"
+            onClick={() => setMineOnly((current) => !current)}
+            type="button"
+            aria-pressed={mineOnly}
+          >
+            {mineOnly ? "Meetings Dashbord" : "My Meetings"}
+          </button>
           <Link className="meeting-primary-button" href="/crm/meetings/new">
             + New Meeting
           </Link>
@@ -35,7 +51,11 @@ export default function MeetingsPage() {
         onRetry={refetch}
         upcomingOnly
         customerNameFirst
-        emptyMessage="No scheduled meetings."
+        emptyMessage={
+          mineOnly
+            ? "You have no scheduled meetings."
+            : "No scheduled meetings."
+        }
       />
     </div>
   );

@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { meetingsApi } from "../api/meetingsApi";
 
-export function useMeetings() {
+export function useMeetings({ mineOnly = false } = {}) {
   const query = useQuery({
-    queryKey: ["meetings"],
-    queryFn: meetingsApi.getAll,
+    queryKey: ["meetings", mineOnly ? "mine" : "all"],
+    queryFn: () => meetingsApi.getAll({ mineOnly }),
   });
 
   return {

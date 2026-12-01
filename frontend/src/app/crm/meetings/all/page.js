@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Loading from "../../component/loading/loading";
 import { useMeetings } from "../../../../hook/useMeetings";
@@ -7,7 +8,10 @@ import MeetingCard from "../MeetingCard";
 import "../meetings.css";
 
 export default function AllMeetingsPage() {
-  const { meetings, isLoading, isError, error, refetch } = useMeetings();
+  const [mineOnly, setMineOnly] = useState(false);
+  const { meetings, isLoading, isError, error, refetch } = useMeetings({
+    mineOnly,
+  });
 
   if (isLoading) return <Loading />;
 
@@ -15,12 +19,20 @@ export default function AllMeetingsPage() {
     <div className="meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>All Meetings</h1>
+          <h1>{mineOnly ? "My Meetings" : "All Meetings"}</h1>
           <p>{meetings.length} meetings</p>
         </div>
         <div className="meeting-header-actions">
+          <button
+            className="meeting-secondary-button"
+            onClick={() => setMineOnly((current) => !current)}
+            type="button"
+            aria-pressed={mineOnly}
+          >
+            {mineOnly ? "All Meetings" : "My Meetings"}
+          </button>
           <Link className="meeting-secondary-button" href="/crm/meetings">
-            Back to Meetings
+            Back to Meetings Dashbord
           </Link>
           <Link className="meeting-primary-button" href="/crm/meetings/new">
             + New Meeting
@@ -31,7 +43,10 @@ export default function AllMeetingsPage() {
       {isError ? (
         <div className="meeting-state meeting-state-error" role="alert">
           <span>{error?.message || "Failed to load meetings."}</span>
-          <button className="meeting-secondary-button" onClick={() => refetch()}>
+          <button
+            className="meeting-secondary-button"
+            onClick={() => refetch()}
+          >
             Try again
           </button>
         </div>
