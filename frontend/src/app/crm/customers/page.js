@@ -260,7 +260,7 @@ export default function CustomersPage() {
           </button>
 
           <button className="btn-back" onClick={() => setButton(false)}>
-            Back
+            Cancel
           </button>
         </div>
       </div>

@@ -28,9 +28,9 @@ export default function MeetingDetailsPage() {
         <p className="meeting-state meeting-state-error" role="alert">
           {error?.message || "Failed to load meeting."}
         </p>
-        <Link className="meeting-secondary-button" href="/crm/meetings">
+        {/* <Link className="meeting-secondary-button" href="/crm/meetings">
           Back to meetings
-        </Link>
+        </Link> */}
       </div>
     );
   }

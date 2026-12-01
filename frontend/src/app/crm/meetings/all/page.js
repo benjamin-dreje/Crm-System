@@ -31,9 +31,9 @@ export default function AllMeetingsPage() {
           >
             {mineOnly ? "All Meetings" : "My Meetings"}
           </button> */}
-          <Link className="meeting-secondary-button" href="/crm/meetings">
+          {/* <Link className="meeting-secondary-button" href="/crm/meetings">
             Back to Meetings Dashbord
-          </Link>
+          </Link> */}
           <Link className="meeting-primary-button" href="/crm/meetings/new">
             + New Meeting
           </Link>
