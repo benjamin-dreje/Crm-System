@@ -416,7 +416,9 @@
     align-items: flex-start;
     flex-direction: column;
   }
-
+  .meeting-secondary-button {
+    width: 100%;
+  }
   .meeting-header-actions,
   .meeting-header-actions a {
     width: 100%;
