@@ -38,7 +38,7 @@ async function handler(request, { params }) {
 
     const data = await response.text();
 
-    console.log("🔀 Backend response:", data);
+    // console.log("🔀 Backend response:", data);
 
     const res = new NextResponse(data || "{}", {
       status: response.status,
