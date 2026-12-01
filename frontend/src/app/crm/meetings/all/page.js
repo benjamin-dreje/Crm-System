@@ -18,19 +18,19 @@ export default function AllMeetingsPage() {
   return (
     <div className="meetings-page">
       <header className="meeting-page-header">
-        {/* <div>
+        <div>
           <h1>{mineOnly ? "My Meetings" : "All Meetings"}</h1>
           <p>{meetings.length} meetings</p>
-        </div> */}
+        </div>
         <div className="meeting-header-actions">
-          <button
+          {/* <button
             className="meeting-secondary-button"
             onClick={() => setMineOnly((current) => !current)}
             type="button"
             aria-pressed={mineOnly}
           >
             {mineOnly ? "All Meetings" : "My Meetings"}
-          </button>
+          </button> */}
           <Link className="meeting-secondary-button" href="/crm/meetings">
             Back to Meetings Dashbord
           </Link>
