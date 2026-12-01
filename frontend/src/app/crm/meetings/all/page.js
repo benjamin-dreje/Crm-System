@@ -18,10 +18,10 @@ export default function AllMeetingsPage() {
   return (
     <div className="meetings-page">
       <header className="meeting-page-header">
-        <div>
+        {/* <div>
           <h1>{mineOnly ? "My Meetings" : "All Meetings"}</h1>
           <p>{meetings.length} meetings</p>
-        </div>
+        </div> */}
         <div className="meeting-header-actions">
           <button
             className="meeting-secondary-button"
