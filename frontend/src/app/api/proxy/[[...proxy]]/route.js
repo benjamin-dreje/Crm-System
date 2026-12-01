@@ -11,7 +11,7 @@ async function handler(request, { params }) {
     const { proxy } = await params;
 
     const path = proxy.join("/");
-    const url = `${BACKEND_URL}/${path}`;
+    const url = `${BACKEND_URL}/${path}${new URL(request.url).search}`;
 
     console.log("🔀 Proxy URL:", url);
     console.log("🔀 Method:", request.method);

@@ -183,6 +183,7 @@ export default function MeetingForm({
             <input
               required
               type="date"
+              lang="en-GB"
               value={form.date}
               onChange={(event) =>
                 setForm({ ...form, date: event.target.value })
