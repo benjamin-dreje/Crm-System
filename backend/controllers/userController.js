@@ -2,6 +2,13 @@ import { Users } from "../model/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/",
+};
+
 // Get all users
 export const getUsers = async (req, res) => {
   try {
@@ -98,7 +105,7 @@ export const loginUser = async (req, res) => {
         role: user.role,
       },
       process.env.JWT_SECRET || "access_secret_key",
-      { expiresIn: "1d" },
+      { expiresIn: "15m" },
     );
 
     // 2️⃣ יצירת ה-Refresh Token (תוקף ארוך - 7 ימים)
@@ -121,22 +128,14 @@ export const loginUser = async (req, res) => {
     await user.save();
 
     // 4️⃣ הגדרת ה-Cookies (שתיהן httpOnly ומאובטחות!)
-    const isProduction = process.env.NODE_ENV === "production";
-
     res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      maxAge: 24 * 60 * 60 * 1000,
-      secure: true, // <-- שינוי ל-true קשיח
-      sameSite: "none",
-      path: "/",
+      ...authCookieOptions,
+      maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
+      ...authCookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 ימים
-      secure: true, // <-- שינוי ל-true קשיח
-      sameSite: "none",
-      path: "/",
     });
 
     res.status(200).json({
@@ -198,11 +197,8 @@ export const refreshAccessToken = async (req, res) => {
 
     // 5. שולחים את ה-Access Token החדש בעוגייה מעודכנת
     res.cookie("accessToken", newAccessToken, {
-      httpOnly: true,
+      ...authCookieOptions,
       maxAge: 15 * 60 * 1000, // 15 דקות
-      secure: true, // <-- שינוי ל-true קשיח
-      sameSite: "none",
-      path: "/",
     });
 
     return res.status(200).json({ message: "Token refreshed successfully" });
@@ -228,15 +224,8 @@ export const logoutUser = async (req, res) => {
       );
     }
 
-    const cookieOptions = {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      path: "/",
-    };
-
-    res.clearCookie("accessToken", cookieOptions);
-    res.clearCookie("refreshToken", cookieOptions);
+    res.clearCookie("accessToken", authCookieOptions);
+    res.clearCookie("refreshToken", authCookieOptions);
 
     return res.status(200).json({
       message: "Logged out successfully",
