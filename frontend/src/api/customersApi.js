@@ -1,7 +1,10 @@
+import { fetchWithAuth } from "./apiFetch";
+
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
 export const customersApi = {
   getAll: async () => {
-    const res = await fetch(`${BASE_URL}/customers`, {
+    const res = await fetchWithAuth(`${BASE_URL}/customers`, {
       credentials: "include",
     });
     if (!res.ok) throw new Error("Failed to fetch customers");
@@ -9,7 +12,7 @@ export const customersApi = {
   },
 
   getById: async (id) => {
-    const res = await fetch(`${BASE_URL}/customers/${id}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/customers/${id}`, {
       credentials: "include",
     });
     const data = await res.json();
@@ -19,7 +22,7 @@ export const customersApi = {
   },
 
   lookup: async (identifier) => {
-    const res = await fetch(
+    const res = await fetchWithAuth(
       `${BASE_URL}/customers/lookup?identifier=${encodeURIComponent(identifier)}`,
       { credentials: "include" },
     );
@@ -29,7 +32,7 @@ export const customersApi = {
   },
 
   create: async (customerData) => {
-    const res = await fetch(`${BASE_URL}/customers/create`, {
+    const res = await fetchWithAuth(`${BASE_URL}/customers/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(customerData),
@@ -45,7 +48,7 @@ export const customersApi = {
   },
 
   update: async ({ id, customerData }) => {
-    const res = await fetch(`${BASE_URL}/customers/update/${id}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/customers/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(customerData),
@@ -58,7 +61,7 @@ export const customersApi = {
   },
 
   delete: async (id) => {
-    const res = await fetch(`${BASE_URL}/customers/delete/${id}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/customers/delete/${id}`, {
       method: "DELETE",
       credentials: "include",
     });

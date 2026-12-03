@@ -1,3 +1,5 @@
+import { fetchWithAuth } from "./apiFetch";
+
 // הוספת גיבוי קשיח עם /api בסוף בשורה הראשונה
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -6,14 +8,14 @@ console.log("BASE_URL:", BASE_URL);
 export const usersApi = {
   // GET /users/ - שליפת כל המשתמשים (רק למי שעבר authMiddleware)
   getAll: async () => {
-    const res = await fetch(`${BASE_URL}/users`, { credentials: "include" });
+    const res = await fetchWithAuth(`${BASE_URL}/users`, { credentials: "include" });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Failed to fetch users");
     return data;
   },
 
   delete: async (userId) => {
-    const res = await fetch(`${BASE_URL}/users/${userId}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/users/${userId}`, {
       method: "DELETE",
       credentials: "include",
     });
@@ -24,7 +26,7 @@ export const usersApi = {
 
   // POST /users/create - יצירת משתמש/עובד חדש (רק אדמין)
   create: async (userData) => {
-    const res = await fetch(`${BASE_URL}/users/create`, {
+    const res = await fetchWithAuth(`${BASE_URL}/users/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),

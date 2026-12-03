@@ -1,8 +1,11 @@
+import { fetchWithAuth } from "./apiFetch";
+
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
 export const activitiesApi = {
   getActivitiesStatus: async () => {
     // עדכון הכתובת המלאה בהתאם לשינוי בשרת
-    const res = await fetch(`${BASE_URL}/activities/analytics/by-status`, {
+    const res = await fetchWithAuth(`${BASE_URL}/activities/analytics/by-status`, {
       method: "GET",
       credentials: "include",
     });
@@ -12,7 +15,7 @@ export const activitiesApi = {
     return data;
   },
   getByCustomerId: async (customerId) => {
-    const res = await fetch(`${BASE_URL}/activities/${customerId}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/activities/${customerId}`, {
       credentials: "include",
     });
     const data = await res.json();
@@ -20,7 +23,7 @@ export const activitiesApi = {
     return data;
   },
   delete: async (userId) => {
-    const res = await fetch(`/api/users/${userId}`, {
+    const res = await fetchWithAuth(`/api/users/${userId}`, {
       method: "DELETE",
     });
     if (!res.ok) throw new Error("Failed to delete user");
@@ -28,7 +31,7 @@ export const activitiesApi = {
   },
 
   create: async ({ customerId, activityData }) => {
-    const res = await fetch(`${BASE_URL}/activities/${customerId}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/activities/${customerId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(activityData),
@@ -47,7 +50,7 @@ export const activitiesApi = {
       ...(amount !== undefined && amount !== null && { amount }),
     };
 
-    const res = await fetch(`${BASE_URL}/activities/${customerId}`, {
+    const res = await fetchWithAuth(`${BASE_URL}/activities/${customerId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

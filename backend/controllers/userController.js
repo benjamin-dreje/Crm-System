@@ -8,7 +8,6 @@ const authCookieOptions = {
   sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
 };
-
 // Get all users
 export const getUsers = async (req, res) => {
   try {
@@ -96,7 +95,7 @@ export const loginUser = async (req, res) => {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    // 1️⃣ יצירת ה-Access Token (תוקף קצר - 15 דקות)
+    // 1️⃣ יצירת ה-Access Token
     const accessToken = jwt.sign(
       {
         userId: user._id,
@@ -183,7 +182,7 @@ export const refreshAccessToken = async (req, res) => {
       return res.status(403).json({ message: "Invalid refresh token" });
     }
 
-    // 4. הכל תקין! מייצרים Access Token חדש ורענן לעוד 15 דקות
+    // 4. הכל תקין! מייצרים Access Token חדש
     const newAccessToken = jwt.sign(
       {
         userId: user._id,
@@ -198,7 +197,7 @@ export const refreshAccessToken = async (req, res) => {
     // 5. שולחים את ה-Access Token החדש בעוגייה מעודכנת
     res.cookie("accessToken", newAccessToken, {
       ...authCookieOptions,
-      maxAge: 15 * 60 * 1000, // 15 דקות
+      maxAge: 15 * 60 * 1000,
     });
 
     return res.status(200).json({ message: "Token refreshed successfully" });
