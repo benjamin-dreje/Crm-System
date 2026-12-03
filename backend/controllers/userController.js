@@ -8,6 +8,17 @@ const authCookieOptions = {
   sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
 };
+const accessTokenExpiresIn =
+  process.env.NODE_ENV === "production" ? "15m" : "5m";
+const accessTokenMaxAge =
+  process.env.NODE_ENV === "production" ? 15 * 60 * 1000 : 5 * 60 * 1000;
+const refreshTokenExpiresIn =
+  process.env.NODE_ENV === "production" ? "7d" : "1d";
+const refreshTokenMaxAge =
+  process.env.NODE_ENV === "production"
+    ? 7 * 24 * 60 * 60 * 1000
+    : 24 * 60 * 60 * 1000;
+
 // Get all users
 export const getUsers = async (req, res) => {
   try {
@@ -104,14 +115,14 @@ export const loginUser = async (req, res) => {
         role: user.role,
       },
       process.env.JWT_SECRET || "access_secret_key",
-      { expiresIn: "15m" },
+      { expiresIn: accessTokenExpiresIn },
     );
 
-    // 2️⃣ יצירת ה-Refresh Token (תוקף ארוך - 7 ימים)
+    // 2️⃣ יצירת ה-Refresh Token
     const refreshToken = jwt.sign(
       { userId: user._id },
       process.env.JWT_REFRESH_SECRET || "refresh_secret_key",
-      { expiresIn: "7d" },
+      { expiresIn: refreshTokenExpiresIn },
     );
 
     // 3️⃣ שמירת ה-Refresh Token בתוך מערך בדאטה-בייס (תומך בריבוי מכשירים)
@@ -129,12 +140,12 @@ export const loginUser = async (req, res) => {
     // 4️⃣ הגדרת ה-Cookies (שתיהן httpOnly ומאובטחות!)
     res.cookie("accessToken", accessToken, {
       ...authCookieOptions,
-      maxAge: 15 * 60 * 1000,
+      maxAge: accessTokenMaxAge,
     });
 
     res.cookie("refreshToken", refreshToken, {
       ...authCookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 ימים
+      maxAge: refreshTokenMaxAge,
     });
 
     res.status(200).json({
@@ -191,13 +202,13 @@ export const refreshAccessToken = async (req, res) => {
         role: user.role,
       },
       process.env.JWT_SECRET || "access_secret_key",
-      { expiresIn: "15m" },
+      { expiresIn: accessTokenExpiresIn },
     );
 
     // 5. שולחים את ה-Access Token החדש בעוגייה מעודכנת
     res.cookie("accessToken", newAccessToken, {
       ...authCookieOptions,
-      maxAge: 15 * 60 * 1000,
+      maxAge: accessTokenMaxAge,
     });
 
     return res.status(200).json({ message: "Token refreshed successfully" });
