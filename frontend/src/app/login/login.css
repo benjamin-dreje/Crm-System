@@ -114,7 +114,6 @@ input:focus {
 
 @media (max-width: 480px) {
   .login-container {
-    margin: 30px 15px;
     padding: 25px;
   }
 
