@@ -256,10 +256,14 @@ export default function CustomerPage() {
           </div>
           <div className="customer-info-wrapper">
             <div className="customer-info-item">
-              <label>First Name</label>
+              <label>
+                First Name
+                {isEditing && <span className="required-indicator"> *</span>}
+              </label>
               {isEditing ? (
                 <input
                   value={formData.firstName}
+                  required
                   onChange={handleChange("firstName")}
                 />
               ) : (
@@ -268,10 +272,14 @@ export default function CustomerPage() {
             </div>
 
             <div className="customer-info-item">
-              <label>Last Name</label>
+              <label>
+                Last Name
+                {isEditing && <span className="required-indicator"> *</span>}
+              </label>
               {isEditing ? (
                 <input
                   value={formData.lastName}
+                  required
                   onChange={handleChange("lastName")}
                 />
               ) : (
@@ -280,10 +288,14 @@ export default function CustomerPage() {
             </div>
 
             <div className="customer-info-item">
-              <label>Email</label>
+              <label>
+                Email
+                {isEditing && <span className="required-indicator"> *</span>}
+              </label>
               {isEditing ? (
                 <input
                   value={formData.email}
+                  required
                   onChange={handleChange("email")}
                 />
               ) : (
@@ -292,10 +304,14 @@ export default function CustomerPage() {
             </div>
 
             <div className="customer-info-item">
-              <label>Phone</label>
+              <label>
+                Phone
+                {isEditing && <span className="required-indicator"> *</span>}
+              </label>
               {isEditing ? (
                 <input
                   value={formData.phone}
+                  required
                   onChange={handleChange("phone")}
                 />
               ) : (
@@ -304,10 +320,14 @@ export default function CustomerPage() {
             </div>
 
             <div className="customer-info-item">
-              <label>ID Number</label>
+              <label>
+                ID Number
+                {isEditing && <span className="required-indicator"> *</span>}
+              </label>
               {isEditing ? (
                 <input
                   value={formData.idNumber}
+                  required
                   onChange={handleChange("idNumber")}
                 />
               ) : (

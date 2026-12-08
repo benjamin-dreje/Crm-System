@@ -148,7 +148,9 @@ export default function MeetingForm({
         )}
 
         <section className="meeting-selected-customer" aria-live="polite">
-          <span className="meeting-field-label">Customer</span>
+          <span className="meeting-field-label">
+            Customer <span className="meeting-required-indicator">*</span>
+          </span>
           {selectedCustomer ? (
             <div>
               <strong>{formatCustomerName(selectedCustomer) || "Customer"}</strong>
@@ -166,7 +168,9 @@ export default function MeetingForm({
 
         <div className="meeting-form-grid">
           <label className="meeting-form-field">
-            <span>Subject</span>
+            <span>
+              Subject <span className="meeting-required-indicator">*</span>
+            </span>
             <input
               required
               maxLength={200}
@@ -179,7 +183,9 @@ export default function MeetingForm({
           </label>
 
           <label className="meeting-form-field">
-            <span>Date</span>
+            <span>
+              Date <span className="meeting-required-indicator">*</span>
+            </span>
             <input
               required
               type="date"
@@ -192,7 +198,9 @@ export default function MeetingForm({
           </label>
 
           <label className="meeting-form-field">
-            <span>Time</span>
+            <span>
+              Time <span className="meeting-required-indicator">*</span>
+            </span>
             <input
               required
               type="time"

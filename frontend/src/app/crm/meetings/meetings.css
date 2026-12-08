@@ -283,6 +283,10 @@
   font-weight: 650;
 }
 
+.meeting-required-indicator {
+  color: #dc2626;
+}
+
 .meeting-lookup-controls {
   display: flex;
   gap: 0.6rem;

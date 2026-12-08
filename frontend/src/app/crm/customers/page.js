@@ -157,42 +157,77 @@ export default function CustomersPage() {
         <div className="form-container">
           {/* פרטים אישיים */}
           <div className="form-section">
-            <input
-              placeholder="First Name"
-              value={customer.firstName}
-              onChange={(e) =>
-                setCustomer({ ...customer, firstName: e.target.value })
-              }
-            />
-            <input
-              placeholder="Last Name"
-              value={customer.lastName}
-              onChange={(e) =>
-                setCustomer({ ...customer, lastName: e.target.value })
-              }
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              value={customer.email}
-              onChange={(e) =>
-                setCustomer({ ...customer, email: e.target.value })
-              }
-            />
-            <input
-              placeholder="Phone"
-              value={customer.phone}
-              onChange={(e) =>
-                setCustomer({ ...customer, phone: e.target.value })
-              }
-            />
-            <input
-              placeholder="ID Number"
-              value={customer.idNumber}
-              onChange={(e) =>
-                setCustomer({ ...customer, idNumber: e.target.value })
-              }
-            />
+            <div className="customer-form-field">
+              <label htmlFor="new-customer-first-name">
+                First Name <span className="required-indicator">*</span>
+              </label>
+              <input
+                id="new-customer-first-name"
+                placeholder="First Name"
+                value={customer.firstName}
+                required
+                onChange={(e) =>
+                  setCustomer({ ...customer, firstName: e.target.value })
+                }
+              />
+            </div>
+            <div className="customer-form-field">
+              <label htmlFor="new-customer-last-name">
+                Last Name <span className="required-indicator">*</span>
+              </label>
+              <input
+                id="new-customer-last-name"
+                placeholder="Last Name"
+                value={customer.lastName}
+                required
+                onChange={(e) =>
+                  setCustomer({ ...customer, lastName: e.target.value })
+                }
+              />
+            </div>
+            <div className="customer-form-field">
+              <label htmlFor="new-customer-email">
+                Email <span className="required-indicator">*</span>
+              </label>
+              <input
+                id="new-customer-email"
+                type="email"
+                placeholder="Email"
+                value={customer.email}
+                required
+                onChange={(e) =>
+                  setCustomer({ ...customer, email: e.target.value })
+                }
+              />
+            </div>
+            <div className="customer-form-field">
+              <label htmlFor="new-customer-phone">
+                Phone <span className="required-indicator">*</span>
+              </label>
+              <input
+                id="new-customer-phone"
+                placeholder="Phone"
+                value={customer.phone}
+                required
+                onChange={(e) =>
+                  setCustomer({ ...customer, phone: e.target.value })
+                }
+              />
+            </div>
+            <div className="customer-form-field">
+              <label htmlFor="new-customer-id-number">
+                ID Number <span className="required-indicator">*</span>
+              </label>
+              <input
+                id="new-customer-id-number"
+                placeholder="ID Number"
+                value={customer.idNumber}
+                required
+                onChange={(e) =>
+                  setCustomer({ ...customer, idNumber: e.target.value })
+                }
+              />
+            </div>
           </div>
 
           {/* כתובת */}

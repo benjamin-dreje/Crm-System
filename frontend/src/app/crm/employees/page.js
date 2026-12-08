@@ -250,47 +250,76 @@ export default function EmployeesPage() {
             )}
             {formError && <p className="error-text">{formError}</p>}
 
-            <input
-              type="text"
-              placeholder="Full Name"
-              required
-              value={newUser.name}
-              onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-            />
-            <input
-              type="email"
-              placeholder="Email Address"
-              required
-              value={newUser.email}
-              onChange={(e) =>
-                setNewUser({ ...newUser, email: e.target.value })
-              }
-            />
-            <input
-              type="text"
-              placeholder="Phone Number"
-              required
-              value={newUser.phone}
-              onChange={(e) =>
-                setNewUser({ ...newUser, phone: e.target.value })
-              }
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              required
-              value={newUser.password}
-              onChange={(e) =>
-                setNewUser({ ...newUser, password: e.target.value })
-              }
-            />
-            <select
-              value={newUser.role}
-              onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+            <label className="employee-form-field" htmlFor="new-employee-name">
+              Full Name <span className="required-indicator">*</span>
+              <input
+                id="new-employee-name"
+                type="text"
+                required
+                value={newUser.name}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, name: e.target.value })
+                }
+              />
+            </label>
+            <label
+              className="employee-form-field"
+              htmlFor="new-employee-email"
             >
-              <option value="employee">Employee</option>
-              <option value="admin">Admin</option>
-            </select>
+              Email Address <span className="required-indicator">*</span>
+              <input
+                id="new-employee-email"
+                type="email"
+                required
+                value={newUser.email}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, email: e.target.value })
+                }
+              />
+            </label>
+            <label
+              className="employee-form-field"
+              htmlFor="new-employee-phone"
+            >
+              Phone Number <span className="required-indicator">*</span>
+              <input
+                id="new-employee-phone"
+                type="text"
+                required
+                value={newUser.phone}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, phone: e.target.value })
+                }
+              />
+            </label>
+            <label
+              className="employee-form-field"
+              htmlFor="new-employee-password"
+            >
+              Password <span className="required-indicator">*</span>
+              <input
+                id="new-employee-password"
+                type="password"
+                required
+                value={newUser.password}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, password: e.target.value })
+                }
+              />
+            </label>
+            <label className="employee-form-field" htmlFor="new-employee-role">
+              Role
+              <select
+                id="new-employee-role"
+                value={newUser.role}
+                onChange={(e) =>
+                  setNewUser({ ...newUser, role: e.target.value })
+                }
+              >
+                <option value="employee">Employee</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
 
             <button
               type="submit"

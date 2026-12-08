@@ -221,6 +221,22 @@
   margin-bottom: 10px;
 }
 
+.customer-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customer-form-field label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required-indicator {
+  color: #dc2626;
+}
+
 .add-customer-form input:focus {
   border-color: #2563eb;
 
