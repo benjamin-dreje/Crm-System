@@ -6,10 +6,11 @@ export function middleware(request) {
   // Check if trying to access /crm
   if (pathname.startsWith("/crm")) {
     // Get auth token from cookies - backend sets 'accessToken' as httpOnly cookie
-    const token = request.cookies.get("accessToken")?.value;
+    const accessToken = request.cookies.get("accessToken")?.value;
+    const refreshToken = request.cookies.get("refreshToken")?.value;
 
-    // If no token, redirect to login
-    if (!token) {
+    // Let the API refresh an expired access token while the refresh token is valid.
+    if (!accessToken && !refreshToken) {
       console.log("🔒 [Middleware] No auth token found! Redirecting to /login");
       return NextResponse.redirect(new URL("/login", request.url));
     }
