@@ -6,6 +6,7 @@ import { useCustomers } from "../../../hook/useCustomers";
 import CardCustomers from "../component/cardcustomers/CardCustomers";
 import TableCustomers from "../component/cardTable/cardTable";
 import Loading from "../component/loading/loading";
+import toast from "react-hot-toast";
 
 export default function CustomersPage() {
   const {
@@ -18,8 +19,6 @@ export default function CustomersPage() {
 
   // States
   const [button, setButton] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
   const [search, setSearch] = useState("");
 
   const [customer, setCustomer] = useState({
@@ -38,18 +37,6 @@ export default function CustomersPage() {
   });
 
   // פונקציות עזר להצגת הודעות ואיפוסן אוטומטית
-  const showSuccess = (msg) => {
-    setSuccessMessage(msg);
-    setErrorMessage("");
-    setTimeout(() => setSuccessMessage(""), 3000);
-  };
-
-  const showError = (msg) => {
-    setErrorMessage(msg);
-    setSuccessMessage("");
-    setTimeout(() => setErrorMessage(""), 3000);
-  };
-
   const filteredCustomers = customers?.filter((cust) => {
     const searchValue = search.toLowerCase();
     return (
@@ -68,10 +55,8 @@ export default function CustomersPage() {
   // הוספת לקוח
   const handleCreateCustomer = async () => {
     try {
-      setErrorMessage("");
-
       if (!customer.firstName?.trim() || !customer.lastName?.trim()) {
-        setErrorMessage("First Name and Last Name are required.");
+        toast.error("First Name and Last Name are required.");
         return;
       }
 
@@ -79,25 +64,23 @@ export default function CustomersPage() {
         !customer.email?.trim() ||
         !/^\S+@\S+\.\S+$/.test(customer.email.trim())
       ) {
-        setErrorMessage(
+        toast.error(
           "Invalid email address. Please enter a valid email (e.g. example@gmail.com).",
         );
         return;
       }
 
       if (!/^\d{9}$/.test(customer.idNumber?.trim() || "")) {
-        setErrorMessage("ID Number must contain exactly 9 digits.");
+        toast.error("ID Number must contain exactly 9 digits.");
         return;
       }
 
       if (!/^\d{10}$/.test(customer.phone?.trim() || "")) {
-        setErrorMessage("Phone must contain exactly 10 digits.");
+        toast.error("Phone must contain exactly 10 digits.");
         return;
       }
 
       await createCustomer(customer);
-
-      showSuccess("Customer created successfully!");
 
       // איפוס הטופס
       setCustomer({
@@ -119,18 +102,17 @@ export default function CustomersPage() {
       setTimeout(() => {
         setButton(false);
       }, 1500);
-    } catch (error) {
-      showError(error.message || "Failed to create customer");
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 
   // מחיקת לקוח
   const handleDeleteButton = async (id) => {
     try {
-      const response = await deleteCustomer(id);
-      showSuccess(response?.message || "Customer deleted successfully");
-    } catch (error) {
-      showError(error.message || "Failed to delete customer");
+      await deleteCustomer(id);
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 
@@ -141,17 +123,6 @@ export default function CustomersPage() {
     return (
       <div className="add-customer-form">
         {/* הודעות הצלחה ושגיאה בתוך הטופס */}
-        {successMessage && (
-          <div className="alert-message alert-success">
-            <i className="fa-solid fa-circle-check"></i> {successMessage}
-          </div>
-        )}
-        {errorMessage && (
-          <div className="alert-message alert-error">
-            <i className="fa-solid fa-triangle-exclamation"></i> {errorMessage}
-          </div>
-        )}
-
         <h2>Add New Customer</h2>
 
         <div className="form-container">
@@ -308,17 +279,6 @@ export default function CustomersPage() {
   return (
     <div className="customers-page">
       {/* הודעות הצלחה ושגיאה בראש העמוד */}
-      {successMessage && (
-        <div className="alert-message alert-success">
-          <i className="fa-solid fa-circle-check"></i> {successMessage}
-        </div>
-      )}
-      {errorMessage && (
-        <div className="alert-message alert-error">
-          <i className="fa-solid fa-triangle-exclamation"></i> {errorMessage}
-        </div>
-      )}
-
       <div className="page-header">
         <div>
           <h1>Customers Management</h1>

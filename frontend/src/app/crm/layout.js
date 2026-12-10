@@ -7,7 +7,7 @@ import QueryProvider from "../../provider/queryProvider";
 
 export default function CrmLayout({ children }) {
   return (
-    <QueryProvider>
+    <QueryProvider showToaster={false}>
       <div className="crm-layout">
         {/* הסיידבר קבוע בצד שמאל */}
         <Sidebar />

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { customersApi } from "../api/customersApi";
+import { toastPromise } from "../utils/toast";
 
 export function useCustomers(customerId = null) {
   const queryClient = useQueryClient();
@@ -43,6 +44,27 @@ export function useCustomers(customerId = null) {
     },
   });
 
+  const createCustomer = (customerData) =>
+    toastPromise(createMutation.mutateAsync(customerData), {
+      loading: "Creating customer...",
+      success: "Customer created successfully",
+      error: "Failed to create customer",
+    });
+
+  const updateCustomer = (customerData) =>
+    toastPromise(updateMutation.mutateAsync(customerData), {
+      loading: "Updating customer...",
+      success: (data) => data?.message || "Customer updated successfully",
+      error: "Failed to update customer",
+    });
+
+  const deleteCustomer = (id) =>
+    toastPromise(deleteMutation.mutateAsync(id), {
+      loading: "Deleting customer...",
+      success: (data) => data?.message || "Customer deleted successfully",
+      error: "Failed to delete customer",
+    });
+
   return {
     customers: customersQuery.data?.customers || [],
     customer: customerDetailQuery.data,
@@ -50,9 +72,9 @@ export function useCustomers(customerId = null) {
     isLoadingDetail: customerDetailQuery.isLoading,
 
     // פונקציות לפעולות
-    createCustomer: createMutation.mutateAsync,
-    updateCustomer: updateMutation.mutateAsync,
-    deleteCustomer: deleteMutation.mutateAsync,
+    createCustomer,
+    updateCustomer,
+    deleteCustomer,
 
     // ספינרים / לואודרים
     isCreating: createMutation.isPending,

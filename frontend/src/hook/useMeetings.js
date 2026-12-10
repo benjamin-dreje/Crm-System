@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { meetingsApi } from "../api/meetingsApi";
+import { toastPromise } from "../utils/toast";
 
 export function useMeetings({ mineOnly = false } = {}) {
   const query = useQuery({
@@ -66,8 +67,15 @@ export function useCreateMeeting() {
     },
   });
 
+  const createMeeting = (meetingData) =>
+    toastPromise(mutation.mutateAsync(meetingData), {
+      loading: "Creating meeting...",
+      success: "Meeting created successfully",
+      error: "Failed to create meeting",
+    });
+
   return {
-    createMeeting: mutation.mutateAsync,
+    createMeeting,
     isCreating: mutation.isPending,
     error: mutation.error,
   };
@@ -89,8 +97,15 @@ export function useUpdateMeeting() {
     },
   });
 
+  const updateMeeting = (meetingData) =>
+    toastPromise(mutation.mutateAsync(meetingData), {
+      loading: "Updating meeting...",
+      success: "Meeting updated successfully",
+      error: "Failed to update meeting",
+    });
+
   return {
-    updateMeeting: mutation.mutateAsync,
+    updateMeeting,
     isUpdating: mutation.isPending,
     error: mutation.error,
   };

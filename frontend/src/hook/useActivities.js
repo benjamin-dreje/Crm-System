@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { activitiesApi } from "../api/activitiesApi";
+import { toastPromise } from "../utils/toast";
 
 // ==========================================
 // 1. Hook עצמאי לאנליטיקות וסטטוסים גלובליים
@@ -57,6 +58,20 @@ export function useActivities(customerId) {
     },
   });
 
+  const addActivity = (activity) =>
+    toastPromise(addActivityMutation.mutateAsync(activity), {
+      loading: "Adding activity...",
+      success: "Activity added successfully",
+      error: "Failed to add activity",
+    });
+
+  const updateCustomerStatus = (status) =>
+    toastPromise(updateStatusMutation.mutateAsync(status), {
+      loading: "Updating status...",
+      success: "Status updated successfully",
+      error: "Failed to update status",
+    });
+
   return {
     // נתוני הלקוח הספציפי
     activities: activitiesQuery.data?.activities || [],
@@ -65,8 +80,8 @@ export function useActivities(customerId) {
     count: activitiesQuery.data?.count || 0,
 
     // פונקציות לביצוע פעולות
-    addActivity: addActivityMutation.mutateAsync,
-    updateCustomerStatus: updateStatusMutation.mutateAsync,
+    addActivity,
+    updateCustomerStatus,
 
     // מצבי טעינה (Pending) עבור כפתורים
     isAddingActivity: addActivityMutation.isPending,

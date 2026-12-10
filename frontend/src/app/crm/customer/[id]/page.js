@@ -9,6 +9,7 @@ import TableActivity from "../../component/tableactivity/page";
 import { useActivities } from "../../../../hook/useActivities";
 import { useCustomerMeetings } from "../../../../hook/useMeetings";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 const formatMeetingDate = (value) =>
   new Intl.DateTimeFormat("en-GB", {
@@ -38,8 +39,6 @@ export default function CustomerPage() {
   } = useCustomerMeetings(customer?._id);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(null);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
   const [currentTime, setCurrentTime] = useState(null);
 
   // States חדשים לטיפול בהוספת Activity בלבד
@@ -92,8 +91,6 @@ export default function CustomerPage() {
     });
 
     setIsEditing(true);
-    setSuccessMessage("");
-    setErrorMessage("");
   };
 
   const hasChanges = () => {
@@ -116,38 +113,35 @@ export default function CustomerPage() {
   };
 
   const handleSave = async () => {
-    setErrorMessage("");
-    setSuccessMessage("");
-
     // בדיקה האם בוצע שינוי
     if (!hasChanges()) {
-      setErrorMessage("No changes were made.");
+      toast.error("No changes were made.");
       return;
     }
 
     if (formData.firstName.trim() === "" || formData.lastName.trim() === "") {
-      setErrorMessage("First Name and Last Name are required.");
+      toast.error("First Name and Last Name are required.");
       return;
     }
     if (formData.email.trim() === "" || !/\S+@\S+\.\S+/.test(formData.email)) {
-      setErrorMessage(
+      toast.error(
        "Invalid email address. Please enter a valid email (e.g. example@gmail.com)."
       );
       return;
     }
     if (!/^\d{9}$/.test(formData.idNumber.trim())) {
-      setErrorMessage("ID Number must contain exactly 9 digits.");
+      toast.error("ID Number must contain exactly 9 digits.");
       return;
     }
     if (!/^\d{10}$/.test(formData.phone.trim())) {
-      setErrorMessage("Phone must contain exactly 10 digits.");
+      toast.error("Phone must contain exactly 10 digits.");
       return;
     }
     if (
       formData.idNumber.trim() === "" ||
       formData.idNumber.trim().length < 9
     ) {
-      setErrorMessage("ID Number is required.");
+      toast.error("ID Number is required.");
       return;
     }
     // if(formData.address.city.trim() === "" || formData.address.street.trim() === "" || formData.address.houseNumber.trim() === "") {
@@ -156,25 +150,14 @@ export default function CustomerPage() {
     // }
 
     try {
-      const response = await updateCustomer({
+      await updateCustomer({
         id,
         customerData: formData,
       });
 
-      setSuccessMessage(response.message || "Client updated successfully");
-
       setIsEditing(false);
-
-      setTimeout(() => {
-        setSuccessMessage("");
-      }, 3000);
-    } catch (error) {
-      setErrorMessage(error.message);
-      setSuccessMessage("");
-
-      setTimeout(() => {
-        setErrorMessage("");
-      }, 3000);
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
   const handleChange = (field) => (e) => {
@@ -197,8 +180,6 @@ export default function CustomerPage() {
   // פונקציית השליחה החדשה להוספת Activity
   const handleAddActivitySubmit = async (e) => {
     e.preventDefault();
-    setErrorMessage("");
-    setSuccessMessage("");
 
     try {
       await addActivity({
@@ -209,14 +190,10 @@ export default function CustomerPage() {
         },
       });
 
-      setSuccessMessage("Activity added successfully!");
       setShowAddActivity(false); // סגירת הטופס
       setActivityForm({ statusAtTime: "in_progress", notes: "" }); // איפוס הטופס
-
-      setTimeout(() => setSuccessMessage(""), 3000);
-    } catch (error) {
-      setErrorMessage(error.message || "Failed to add activity");
-      setTimeout(() => setErrorMessage(""), 3000);
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 
@@ -246,11 +223,6 @@ export default function CustomerPage() {
       </div>
       <div className="customer-info-section">
         <div className="customer-card-page ">
-          {errorMessage && <div className="error-message">{errorMessage}</div>}
-
-          {successMessage && (
-            <div className="success-message">{successMessage}</div>
-          )}
           <div className="section-title">
             <h2>Customer Information</h2>
           </div>

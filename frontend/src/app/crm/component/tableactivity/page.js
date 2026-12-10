@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 // יבוא ההוק המרכזי שלך
 import { useActivities } from "../../../../hook/useActivities"; // וודא שהנתיב נכון
+import toast from "react-hot-toast";
 
 export default function TableActivity({
   customer,
@@ -45,9 +46,8 @@ export default function TableActivity({
         });
         setStatus(selectedStatus);
         if (onUpdateSuccess) onUpdateSuccess();
-      } catch (error) {
-        console.error("Failed to update status:", error);
-        alert("Failed to update status");
+      } catch {
+        // The mutation hook reports failures with a toast.
       }
     }
   };
@@ -55,7 +55,7 @@ export default function TableActivity({
   // שמירת הסכום מהמודאל
   const handleSaveAmount = async () => {
     if (!closedAmount || Number(closedAmount) <= 0) {
-      alert("Please enter a valid amount");
+      toast.error("Please enter a valid amount");
       return;
     }
 
@@ -74,9 +74,8 @@ export default function TableActivity({
       setPendingStatus("");
       setClosedAmount("");
       if (onUpdateSuccess) onUpdateSuccess();
-    } catch (error) {
-      console.error("Failed to update status:", error);
-      alert("Failed to update status");
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 

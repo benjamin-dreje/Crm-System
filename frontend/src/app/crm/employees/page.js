@@ -25,8 +25,6 @@ export default function EmployeesPage() {
 
   // States
   const [searchQuery, setSearchQuery] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
-  const [formError, setFormError] = useState("");
   const [newUser, setNewUser] = useState({
     name: "",
     email: "",
@@ -68,8 +66,6 @@ export default function EmployeesPage() {
   // הוספת עובד חדש
   const handleCreateUser = async (e) => {
     e.preventDefault();
-    setFormError("");
-    setSuccessMessage("");
 
     try {
       await createNewUser(newUser);
@@ -84,23 +80,17 @@ export default function EmployeesPage() {
       });
 
       // ✅ הצגת הודעת הצלחה מעוצבת
-      setSuccessMessage("Employee added successfully!");
-      setTimeout(() => setSuccessMessage(""), 3000);
-    } catch (err) {
-      setFormError(err.message || "Failed to add employee");
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 
   // מחיקת עובד
   const handleDeleteUser = async (userId) => {
-    setFormError("");
-    setSuccessMessage("");
     try {
       await deleteUser(userId);
-      setSuccessMessage("Employee deleted successfully!");
-      setTimeout(() => setSuccessMessage(""), 3000);
-    } catch (err) {
-      setFormError(err.message || "Failed to delete employee");
+    } catch {
+      // The mutation hook reports failures with a toast.
     }
   };
 
@@ -240,16 +230,6 @@ export default function EmployeesPage() {
 
           <form onSubmit={handleCreateUser} className="add-employee-form">
             {/* הודעת הצלחה/שגיאה מעוצבת בתוך הטאב */}
-            {successMessage && (
-              <p
-                className="success-text"
-                style={{ color: "green", fontWeight: "bold" }}
-              >
-                {successMessage}
-              </p>
-            )}
-            {formError && <p className="error-text">{formError}</p>}
-
             <label className="employee-form-field" htmlFor="new-employee-name">
               Full Name <span className="required-indicator">*</span>
               <input

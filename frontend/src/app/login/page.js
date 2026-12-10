@@ -4,25 +4,21 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "../../hook/useAuth.js";
 import "./login.css";
-import Loading from "../crm/component/loading/loading.js";
 
 export default function Login() {
   const { login, isLoggingIn } = useAuth(); // שימוש במוטציה ובמצב הטעינה המובנה
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(""); // איפוס שגיאות קודמות
 
     try {
       // הפעלת פונקציית ההתחברות מה-Hook
       // היא כבר מבצעת את ה-fetch, מנהלת credentials, ומנווטת ל-/crm בהצלחה
       await login({ email, password });
-    } catch (err) {
-      // אם השרת החזיר שגיאה (למשל 401), היא תיתפס כאן אוטומטית הודות ל-mutateAsync
-      setError(err.message || "Login failed. Check your credentials.");
+    } catch {
+      // The authentication hook reports failures with a toast.
     }
   };
 
@@ -45,8 +41,6 @@ export default function Login() {
           </div>
         </div>
       </div>
-
-      {error && <div className="error-message">{error}</div>}
 
       <form onSubmit={handleSubmit}>
         <input

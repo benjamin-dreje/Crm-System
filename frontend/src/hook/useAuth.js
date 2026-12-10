@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { usersApi } from "../api/usersApi";
 import { useRouter } from "next/navigation";
+import { toastPromise } from "../utils/toast";
 
 export function useAuth() {
   const queryClient = useQueryClient();
@@ -96,6 +97,42 @@ export function useAuth() {
     },
   });
 
+  const login = (credentials) =>
+    toastPromise(
+      loginMutation.mutateAsync(credentials),
+      {
+        loading: "Logging in...",
+        success: "Logged in successfully",
+        error: "Login failed. Check your credentials.",
+      },
+      {
+        id: "login-success",
+        success: { duration: 2500 },
+        dismissAfter: 2500,
+      },
+    );
+
+  const logout = () =>
+    toastPromise(logoutMutation.mutateAsync(), {
+      loading: "Logging out...",
+      success: "Logged out successfully",
+      error: "Logout failed",
+    });
+
+  const createNewUser = (userData) =>
+    toastPromise(createUserMutation.mutateAsync(userData), {
+      loading: "Adding employee...",
+      success: "Employee added successfully",
+      error: "Failed to add employee",
+    });
+
+  const deleteUser = (userId) =>
+    toastPromise(deleteUserMutation.mutateAsync(userId), {
+      loading: "Deleting employee...",
+      success: "Employee deleted successfully",
+      error: "Failed to delete employee",
+    });
+
   return {
     user: userQuery.data,
 
@@ -103,10 +140,10 @@ export function useAuth() {
     fetchUsers: usersQuery.refetch,
     isLoadingUsers: usersQuery.isLoading,
 
-    login: loginMutation.mutateAsync,
-    logout: logoutMutation.mutateAsync,
-    createNewUser: createUserMutation.mutateAsync,
-    deleteUser: deleteUserMutation.mutateAsync,
+    login,
+    logout,
+    createNewUser,
+    deleteUser,
 
     isLoggingIn: loginMutation.isPending,
     isLoggingOut: logoutMutation.isPending,

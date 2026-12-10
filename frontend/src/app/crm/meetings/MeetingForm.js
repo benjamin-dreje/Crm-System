@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { customersApi } from "../../../api/customersApi";
 import { useCreateMeeting, useUpdateMeeting } from "../../../hook/useMeetings";
+import { toastPromise } from "../../../utils/toast";
+import toast from "react-hot-toast";
 
 const getLocalDateParts = (dateValue) => {
   const date = new Date(dateValue);
@@ -28,8 +30,6 @@ export default function MeetingForm({
     initialMeeting?.customer || profileCustomer,
   );
   const [identifier, setIdentifier] = useState("");
-  const [lookupError, setLookupError] = useState("");
-  const [formError, setFormError] = useState("");
   const initialDate = initialMeeting
     ? getLocalDateParts(initialMeeting.date)
     : { date: "", time: "" };
@@ -47,35 +47,39 @@ export default function MeetingForm({
   const isSaving = isCreating || isUpdating;
 
   const handleLookup = async () => {
-    setLookupError("");
-    setFormError("");
     setSelectedCustomer(null);
 
     if (!/^\d+$/.test(identifier.trim())) {
-      setLookupError("Enter a phone number or ID number using digits only.");
+      toast.error("Enter a phone number or ID number using digits only.");
       return;
     }
 
     try {
-      const customer = await customersApi.lookup(identifier.trim());
+      const customer = await toastPromise(
+        customersApi.lookup(identifier.trim()),
+        {
+          loading: "Finding customer...",
+          success: "Customer found",
+          error: "Failed to find customer",
+        },
+      );
       setSelectedCustomer(customer);
-    } catch (error) {
-      setLookupError(error.message);
+    } catch {
+      // The lookup promise reports failures with a toast.
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setFormError("");
 
     if (!selectedCustomer?._id) {
-      setFormError("Find and select a valid customer before saving.");
+      toast.error("Find and select a valid customer before saving.");
       return;
     }
 
     const meetingDate = new Date(`${form.date}T${form.time}`);
     if (!form.date || !form.time || Number.isNaN(meetingDate.getTime())) {
-      setFormError("Enter a valid meeting date and time.");
+      toast.error("Enter a valid meeting date and time.");
       return;
     }
 
@@ -100,8 +104,8 @@ export default function MeetingForm({
       }
 
       router.push(`/crm/meetings/${response.meeting._id}`);
-    } catch (error) {
-      setFormError(error.message);
+    } catch {
+      // The meeting mutation hook reports failures with a toast.
     }
   };
 
@@ -143,7 +147,6 @@ export default function MeetingForm({
                 Find Customer
               </button>
             </div>
-            {lookupError && <p className="meeting-error">{lookupError}</p>}
           </section>
         )}
 
@@ -240,8 +243,6 @@ export default function MeetingForm({
             />
           </label>
         </div>
-
-        {formError && <p className="meeting-error">{formError}</p>}
 
         <div className="meeting-form-actions">
           <button
