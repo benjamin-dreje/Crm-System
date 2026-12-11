@@ -149,7 +149,7 @@ export default function EmployeesPage() {
                   </td>
                   <td data-label="Email">{employee.user?.email || "-"}</td>
                   <td data-label="Role">
-                    <span className="role-badge">
+                    <span className="role-badge-employee">
                       {employee.user?.role || "employee"}
                     </span>
                   </td>
@@ -242,10 +242,7 @@ export default function EmployeesPage() {
                 }
               />
             </label>
-            <label
-              className="employee-form-field"
-              htmlFor="new-employee-email"
-            >
+            <label className="employee-form-field" htmlFor="new-employee-email">
               Email Address <span className="required-indicator">*</span>
               <input
                 id="new-employee-email"
@@ -257,10 +254,7 @@ export default function EmployeesPage() {
                 }
               />
             </label>
-            <label
-              className="employee-form-field"
-              htmlFor="new-employee-phone"
-            >
+            <label className="employee-form-field" htmlFor="new-employee-phone">
               Phone Number <span className="required-indicator">*</span>
               <input
                 id="new-employee-phone"
