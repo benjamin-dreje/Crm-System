@@ -167,6 +167,11 @@
   gap: 0.8rem;
 }
 
+.lead-cards-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
 .analytics-card {
   display: flex;
   min-width: 0;
@@ -253,18 +258,26 @@
 }
 
 .analytics-card.new .analytics-icon-wrapper {
-  background-color: var(--green-light);
-  color: var(--green-primary);
+  background-color: #e2e8f0;
+  color: #475569;
 }
-
 .analytics-card.progress .analytics-icon-wrapper {
   background-color: var(--amber-light);
   color: var(--amber-primary);
 }
-
 .analytics-card.closed .analytics-icon-wrapper {
+  background-color: var(--green-light);
+  color: var(--green-primary);
+}
+
+.analytics-card.pending .analytics-icon-wrapper {
   background-color: var(--purple-light);
   color: var(--purple-primary);
+}
+
+.analytics-card.rejected .analytics-icon-wrapper {
+  background-color: #fee2e2;
+  color: #b91c1c;
 }
 
 .sales-total-card {
@@ -370,8 +383,8 @@
 }
 
 .lead-cards-grid .analytics-card {
-  min-height: 96px;
-  padding: 0.8rem 0.9rem;
+  min-height: 78px;
+  padding: 0.65rem 0.75rem;
 }
 
 .lead-cards-grid .analytics-title {
@@ -379,22 +392,27 @@
 }
 
 .lead-cards-grid .analytics-icon-wrapper {
-  width: 30px;
-  height: 30px;
-  flex-basis: 30px;
+  width: 26px;
+  height: 26px;
+  flex-basis: 26px;
 }
 
 .lead-cards-grid .analytics-icon-wrapper svg {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 .lead-cards-grid .analytics-value {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
 }
 
 .lead-cards-grid .analytics-subtitle {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
+}
+
+.lead-cards-grid .analytics-body {
+  gap: 0.1rem;
+  margin-top: 0.3rem;
 }
 
 .trend-section {
@@ -614,13 +632,16 @@
     flex: 1;
   }
 
-  .sales-supporting-metrics,
-  .lead-cards-grid {
+  .sales-supporting-metrics {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .lead-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .lead-cards-grid .analytics-card {
-    min-height: 88px;
+    min-height: 74px;
   }
 
   .sales-total-card {

@@ -212,6 +212,9 @@ export default function HomeCrm() {
     totalLeads: 0,
     newLeads: 0,
     inProgressCount: 0,
+    closedCount: 0,
+    pendingCount: 0,
+    rejectedCount: 0,
   };
   const salesAnalytics = sales?.analytics || {
     total: { count: 0, totalAmount: 0 },
@@ -365,6 +368,25 @@ export default function HomeCrm() {
   const isPositiveGrowth = salesAnalytics.difference.percentage >= 0;
   const growthAmount = Number(salesAnalytics.difference.amount) || 0;
   const trendRangeStart = chartTrends[0]?.date || earliestTrendDate;
+  const leadStatusCards = [
+    { title: "Lead", count: analytics.newLeads, className: "new" },
+    {
+      title: "In Progress",
+      count: analytics.inProgressCount,
+      className: "progress",
+    },
+    {
+      title: "Closed Won",
+      count: analytics.closedCount,
+      className: "closed",
+    },
+    { title: "Pending", count: analytics.pendingCount, className: "pending" },
+    {
+      title: "Rejected",
+      count: analytics.rejectedCount,
+      className: "rejected",
+    },
+  ];
 
   return (
     <div className="home-container">
@@ -744,89 +766,36 @@ export default function HomeCrm() {
                   ))}
 
                 <section className="lead-status-section">
-                  <h2 className="section-title">Lead Status</h2>
+                  <h2 className="section-title">Customer Status</h2>
                   <div className="lead-cards-grid">
-                    <div className="analytics-card total">
-                      <div className="analytics-card-header">
-                        <p className="analytics-title">Total Leads</p>
-                        <div className="analytics-icon-wrapper">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            aria-hidden="true"
-                          >
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                          </svg>
+                    {leadStatusCards.map(({ title, count, className }) => (
+                      <div
+                        className={`analytics-card ${className}`}
+                        key={className}
+                      >
+                        <div className="analytics-card-header">
+                          <p className="analytics-title">{title}</p>
+                          <div className="analytics-icon-wrapper">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9" />
+                              <path d="M8 12h8" />
+                            </svg>
+                          </div>
+                        </div>
+                        <div className="analytics-body">
+                          <h3 className="analytics-value">{count}</h3>
+                          <span className="analytics-subtitle">
+                            Customers with this status
+                          </span>
                         </div>
                       </div>
-                      <div className="analytics-body">
-                        <h3 className="analytics-value">
-                          {analytics.totalLeads}
-                        </h3>
-                        <span className="analytics-subtitle">
-                          Registered in system
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="analytics-card new">
-                      <div className="analytics-card-header">
-                        <p className="analytics-title">New Leads</p>
-                        <div className="analytics-icon-wrapper">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            aria-hidden="true"
-                          >
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <line x1="19" y1="8" x2="19" y2="14" />
-                            <line x1="16" y1="11" x2="22" y2="11" />
-                          </svg>
-                        </div>
-                      </div>
-                      <div className="analytics-body">
-                        <h3 className="analytics-value">
-                          {analytics.newLeads}
-                        </h3>
-                        <span className="analytics-subtitle">
-                          Awaiting action
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="analytics-card progress">
-                      <div className="analytics-card-header">
-                        <p className="analytics-title">In Progress</p>
-                        <div className="analytics-icon-wrapper">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            aria-hidden="true"
-                          >
-                            <circle cx="12" cy="12" r="10" />
-                            <polyline points="12 6 12 12 16 14" />
-                          </svg>
-                        </div>
-                      </div>
-                      <div className="analytics-body">
-                        <h3 className="analytics-value">
-                          {analytics.inProgressCount}
-                        </h3>
-                        <span className="analytics-subtitle">
-                          Active follow-ups
-                        </span>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </section>
               </div>

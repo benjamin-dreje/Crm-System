@@ -20,6 +20,15 @@ export default function CustomersPage() {
   // States
   const [button, setButton] = useState(false);
   const [search, setSearch] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("all");
+
+  const customerStatuses = [
+    { value: "lead", label: "Lead" },
+    { value: "in_progress", label: "In Progress" },
+    { value: "closed_won", label: "Closed Won" },
+    { value: "pending", label: "Pending" },
+    { value: "rejected", label: "Rejected" },
+  ];
 
   const [customer, setCustomer] = useState({
     firstName: "",
@@ -38,14 +47,18 @@ export default function CustomersPage() {
 
   // פונקציות עזר להצגת הודעות ואיפוסן אוטומטית
   const filteredCustomers = customers?.filter((cust) => {
+    const matchesStatus =
+      selectedStatus === "all" ||
+      (cust.status ?? "lead").toLowerCase() === selectedStatus;
     const searchValue = search.toLowerCase();
-    return (
+    const matchesSearch =
       cust.firstName?.toLowerCase().includes(searchValue) ||
       cust.lastName?.toLowerCase().includes(searchValue) ||
       cust.email?.toLowerCase().includes(searchValue) ||
       cust.phone?.includes(searchValue) ||
-      cust.idNumber?.includes(searchValue)
-    );
+      cust.idNumber?.includes(searchValue);
+
+    return matchesStatus && matchesSearch;
   });
 
   if (isLoadingCustomers) {
@@ -300,6 +313,34 @@ export default function CustomersPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+      </div>
+
+      <div className="customer-status-filters" aria-label="Filter customers by status">
+        <button
+          type="button"
+          className={`customer-status-filter${selectedStatus === "all" ? " active" : ""}`}
+          aria-pressed={selectedStatus === "all"}
+          onClick={() => setSelectedStatus("all")}
+        >
+          All <span>{customers.length}</span>
+        </button>
+        {customerStatuses.map(({ value, label }) => {
+          const count = customers.filter(
+            (cust) => (cust.status ?? "lead").toLowerCase() === value,
+          ).length;
+
+          return (
+            <button
+              type="button"
+              className={`customer-status-filter${selectedStatus === value ? " active" : ""}`}
+              aria-pressed={selectedStatus === value}
+              key={value}
+              onClick={() => setSelectedStatus(value)}
+            >
+              {label} <span>{count}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* כרטיסיות */}

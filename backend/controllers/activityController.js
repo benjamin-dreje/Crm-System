@@ -5,23 +5,27 @@ import { Sale } from "../model/salesModel.js";
 // 4. GET /status - קבלת לידים שנסגרו ולידים בטיפול
 export const getCustomersByStatus = async (req, res) => {
   try {
-    // 1. שליפת לידים שנסגרו בהצלחה
-    const closedLeads = await Customer.find({ status: "closed_won" }).sort({
-      updatedAt: -1,
-    });
-    // console.log("TOTAL CUSTOMERS IN DB:", await Customer.countDocuments({}));
-
-    const newLeads = await Customer.find({
-      $or: [
-        { status: "lead" },
-        { status: { $exists: false } },
-        { status: null },
-      ],
-    }).sort({ updatedAt: -1 });
-    // 2. שליפת לידים שנמצאים כרגע בטיפול
-    const inProgressLeads = await Customer.find({ status: "in_progress" }).sort(
-      { updatedAt: -1 },
-    );
+    const [
+      totalLeads,
+      newLeads,
+      inProgressCount,
+      closedCount,
+      pendingCount,
+      rejectedCount,
+    ] = await Promise.all([
+      Customer.countDocuments(),
+      Customer.countDocuments({
+        $or: [
+          { status: "lead" },
+          { status: { $exists: false } },
+          { status: null },
+        ],
+      }),
+      Customer.countDocuments({ status: "in_progress" }),
+      Customer.countDocuments({ status: "closed_won" }),
+      Customer.countDocuments({ status: "pending" }),
+      Customer.countDocuments({ status: "rejected" }),
+    ]);
 
     const now = new Date();
     const todayUtc = new Date(
@@ -100,11 +104,12 @@ export const getCustomersByStatus = async (req, res) => {
     res.status(200).json({
       message: "Fetched leads successfully divided by status",
       analytics: {
-        closedCount: closedLeads.length,
-        inProgressCount: inProgressLeads.length,
-        newLeads: newLeads.length,
-        totalLeads:
-          closedLeads.length + inProgressLeads.length + newLeads.length,
+        closedCount,
+        inProgressCount,
+        newLeads,
+        pendingCount,
+        rejectedCount,
+        totalLeads,
       },
       trends,
     });
