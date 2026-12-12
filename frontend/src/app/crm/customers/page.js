@@ -308,7 +308,7 @@ export default function CustomersPage() {
         <i className="fa-solid fa-magnifying-glass search-icon"></i>
         <input
           type="text"
-          placeholder="Search customers by name, email or phone number..."
+          placeholder="Search by name, email or phone number..."
           className="search-input"
           value={search}
           onChange={(e) => setSearch(e.target.value)}

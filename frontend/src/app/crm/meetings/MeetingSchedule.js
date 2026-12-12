@@ -116,7 +116,10 @@ export default function MeetingSchedule({
           (meeting) =>
             !upcomingOnly ||
             (meeting.status === "scheduled" &&
-              new Date(meeting.date).getTime() > currentTime),
+              new Date(meeting.date).getTime() > currentTime) ||
+            (statusFilter !== "all" &&
+              statusFilter !== "scheduled" &&
+              meeting.status === statusFilter),
         );
   const filteredMeetings = visibleMeetings.filter((meeting) => {
     const searchText = [
@@ -192,7 +195,7 @@ export default function MeetingSchedule({
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search meetings..."
+              placeholder="Search meetings by customer name ..."
               aria-label="Search meetings"
             />
           </label>
@@ -205,13 +208,9 @@ export default function MeetingSchedule({
             >
               <option value="all">All statuses</option>
               <option value="scheduled">Scheduled</option>
-              {!upcomingOnly && (
-                <>
-                  <option value="completed">Completed</option>
-                  <option value="cancelled">Cancelled</option>
-                  <option value="no_show">No show</option>
-                </>
-              )}
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="no_show">No show</option>
             </select>
           </label>
           <label className="customer-meetings-date-filter">
@@ -296,14 +295,20 @@ export default function MeetingSchedule({
                             href={`/crm/meetings/${meeting._id}/edit`}
                             aria-label={`Edit ${meeting.subject}`}
                           >
-                            <i className="fa-solid fa-pen" aria-hidden="true"></i>
+                            <i
+                              className="fa-solid fa-pen"
+                              aria-hidden="true"
+                            ></i>
                             <span>Edit</span>
                           </Link>
                           <Link
                             href={`/crm/meetings/${meeting._id}`}
                             aria-label={`View ${meeting.subject}`}
                           >
-                            <i className="fa-regular fa-eye" aria-hidden="true"></i>
+                            <i
+                              className="fa-regular fa-eye"
+                              aria-hidden="true"
+                            ></i>
                             <span>View</span>
                           </Link>
                         </div>
@@ -335,6 +340,10 @@ export default function MeetingSchedule({
                             {meeting.createdBy.name.charAt(0).toUpperCase()}
                           </span>
                           {meeting.createdBy.name}
+                          <div>|</div>
+                          <div>
+                            <span>{meeting.createdBy.email}</span>
+                          </div>
                         </div>
                       )}
                     </article>

@@ -331,9 +331,9 @@
 /* Tablet */
 
 @media (max-width: 900px) {
-  .customer-details {
+  /* .customer-details {
     padding: 25px 15px;
-  }
+  } */
 
   .customer-info-wrapper {
     flex-wrap: wrap;

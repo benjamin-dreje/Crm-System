@@ -125,7 +125,7 @@ export default function CustomerPage() {
     }
     if (formData.email.trim() === "" || !/\S+@\S+\.\S+/.test(formData.email)) {
       toast.error(
-       "Invalid email address. Please enter a valid email (e.g. example@gmail.com)."
+        "Invalid email address. Please enter a valid email (e.g. example@gmail.com).",
       );
       return;
     }
@@ -421,10 +421,15 @@ export default function CustomerPage() {
                   </p>
                   {nextMeeting.createdBy?.name && (
                     <div className="customer-meeting-creator">
-                      <span className="customer-meeting-avatar" aria-hidden="true">
+                      <span
+                        className="customer-meeting-avatar"
+                        aria-hidden="true"
+                      >
                         {nextMeeting.createdBy.name.charAt(0).toUpperCase()}
                       </span>
                       <span>{nextMeeting.createdBy.name}</span>
+                      <span>|</span>
+                      <span>{nextMeeting.createdBy.email}</span>
                     </div>
                   )}
                 </div>

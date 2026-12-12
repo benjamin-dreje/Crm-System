@@ -97,6 +97,8 @@ export default function MeetingDetailsPage() {
           <div className="meeting-detail-row">
             <span>Created by</span>
             <span>{meeting.createdBy.name}</span>
+            <span>|</span>
+            <span>{meeting.createdBy.email}</span>
           </div>
         )}
       </article>

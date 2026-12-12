@@ -278,9 +278,9 @@
 
 /* --- 📱 התאמה רספונסיבית למובייל (בלבד) --- */
 @media (max-width: 768px) {
-  .employees-container {
+  /* .employees-container {
     padding: 12px;
-  }
+  } */
 
   .employees-header {
     flex-direction: column;
