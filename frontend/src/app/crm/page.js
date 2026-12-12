@@ -394,9 +394,7 @@ export default function HomeCrm() {
       <header className="home-header">
         <div>
           <h1 className="home-title">Dashboard</h1>
-          <p className="home-subtitle">
-            Real-time overview of your business performance
-          </p>
+          <p className="home-subtitle">Business overview</p>
         </div>
         <div className="dashboard-user-info">
           <div className="dashboard-welcome">
