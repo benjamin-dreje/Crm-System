@@ -185,6 +185,7 @@ function formatCurrency(value) {
 
 export default function HomeCrm() {
   const { user } = useAuth();
+  const userName = user?.fullName?.trim() || user?.name?.trim() || "User";
   const canViewSales =
     String(user?.role || "")
       .toLowerCase()
@@ -397,45 +398,11 @@ export default function HomeCrm() {
             Real-time overview of your business performance
           </p>
         </div>
-        <div className="dashboard-header-actions">
-          <button
-            type="button"
-            className="dashboard-period-btn"
-            onClick={() => setSelectedPeriod("month")}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-            Current Month
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="dashboard-export-btn"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            Export
-          </button>
-
+        <div className="dashboard-user-info">
+          <div className="dashboard-welcome">
+            <span>Welcome back</span>
+            <strong>{userName}</strong>
+          </div>
           <span
             className="dashboard-avatar"
             role="img"
@@ -767,7 +734,12 @@ export default function HomeCrm() {
 
                 <section className="lead-status-section">
                   <h2 className="section-title">Customer Status</h2>
-                  <div className="lead-cards-grid">
+                  <div
+                    className="lead-cards-grid"
+                    role="region"
+                    aria-label="Customer status summaries"
+                    tabIndex={0}
+                  >
                     {leadStatusCards.map(({ title, count, className }) => (
                       <div
                         className={`analytics-card ${className}`}
