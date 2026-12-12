@@ -393,8 +393,8 @@ export default function HomeCrm() {
     <div className="home-container">
       <header className="home-header">
         <div>
-          <h1 className="home-title">Dashboard</h1>
-          <p className="home-subtitle">Business overview</p>
+          <h1 className="crm-page-title">Dashboard</h1>
+          <p className="crm-page-subtitle">Business overview</p>
         </div>
         <div className="dashboard-user-info">
           <div className="dashboard-welcome">

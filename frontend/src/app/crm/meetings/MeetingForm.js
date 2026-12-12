@@ -113,8 +113,10 @@ export default function MeetingForm({
     <div className="meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>{isEditing ? "Edit Meeting" : "Schedule a Meeting"}</h1>
-          <p>
+          <h1 className="crm-page-title">
+            {isEditing ? "Edit Meeting" : "Schedule a Meeting"}
+          </h1>
+          <p className="crm-page-subtitle">
             {isEditing
               ? "Update the meeting details and status."
               : "Add a meeting to the customer timeline."}

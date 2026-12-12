@@ -294,8 +294,8 @@ export default function CustomersPage() {
       {/* הודעות הצלחה ושגיאה בראש העמוד */}
       <div className="page-header">
         <div>
-          <h1>Customers Management</h1>
-          <p>View, add and manage customers.</p>
+          <h1 className="crm-page-title">Customers Management</h1>
+          <p className="crm-page-subtitle">View, add and manage customers.</p>
         </div>
 
         <button className="btn-add" onClick={() => setButton(true)}>

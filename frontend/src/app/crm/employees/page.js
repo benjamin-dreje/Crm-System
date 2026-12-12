@@ -99,8 +99,8 @@ export default function EmployeesPage() {
       {/* Header */}
       <div className="employees-header">
         <div className="title-e">
-          <h1>Employees </h1>
-          <p className="track">Manage your team performance</p>
+          <h1 className="crm-page-title">Employees</h1>
+          <p className="crm-page-subtitle">Manage your team performance</p>
         </div>
         <div className="ep1">
           <span className="total-badge">

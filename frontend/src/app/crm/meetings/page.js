@@ -19,8 +19,10 @@ export default function MeetingsPage() {
     <div className="meetings-page customer-meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>{mineOnly ? "My Meetings" : "Meetings"}</h1>
-          <p>
+          <h1 className="crm-page-title">
+            {mineOnly ? "My Meetings" : "Meetings"}
+          </h1>
+          <p className="crm-page-subtitle">
             {mineOnly
               ? "Your upcoming customer meetings."
               : "Manage your customer meetings and upcoming schedule."}

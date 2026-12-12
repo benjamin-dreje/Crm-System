@@ -30,7 +30,7 @@ export default function ProfilePage() {
   return (
     <div className="profile-page">
       <div className="page-header">
-        <h1>My Profile</h1>
+        <h1 className="crm-page-title">My Profile</h1>
 
         <div className="profile-header-info">
           <span className="role-badge">{role}</span>

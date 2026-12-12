@@ -51,8 +51,8 @@ export default function MeetingDetailsPage() {
     <div className="meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>{meeting.subject}</h1>
-          <p>Meeting details</p>
+          <h1 className="crm-page-title">{meeting.subject}</h1>
+          <p className="crm-page-subtitle">Meeting details</p>
         </div>
         <Link
           className="meeting-primary-button"

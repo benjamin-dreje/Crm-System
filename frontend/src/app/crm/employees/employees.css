@@ -5,16 +5,6 @@
   margin-bottom: 1.5rem;
 }
 
-.employees-header h1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1e293b;
-  margin: 0;
-}
-.track {
-  color: #6b7280;
-  margin-top: 8px;
-}
 .ep1 {
   color: #475569;
   background-color: #e2e8f0;
@@ -286,10 +276,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-  }
-
-  .employees-header h1 {
-    font-size: 1.4rem;
   }
 
   .search-bar-wrapper {

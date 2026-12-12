@@ -38,8 +38,10 @@ export default function CustomerMeetingsPage() {
     <div className="meetings-page customer-meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>Meetings with {customerName}</h1>
-          <p>Manage your customer meetings and upcoming schedule.</p>
+          <h1 className="crm-page-title">Meetings with {customerName}</h1>
+          <p className="crm-page-subtitle">
+            Manage your customer meetings and upcoming schedule.
+          </p>
         </div>
         <div className="meeting-header-actions">
           {/* <Link className="meeting-secondary-button" href={`/crm/customer/${id}`}>

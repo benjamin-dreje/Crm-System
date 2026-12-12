@@ -201,8 +201,8 @@ export default function CustomerPage() {
     <div className="customer-details">
       <div className="customer-details-header">
         <div>
-          <h1>Customer Details</h1>
-          <p>
+          <h1 className="crm-page-title">Customer Details</h1>
+          <p className="crm-page-subtitle">
             Manage customer information add activity , update and close deals
           </p>
         </div>

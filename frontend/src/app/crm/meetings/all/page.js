@@ -19,8 +19,10 @@ export default function AllMeetingsPage() {
     <div className="meetings-page">
       <header className="meeting-page-header">
         <div>
-          <h1>{mineOnly ? "My Meetings" : "All Meetings"}</h1>
-          <p>{meetings.length} meetings</p>
+          <h1 className="crm-page-title">
+            {mineOnly ? "My Meetings" : "All Meetings"}
+          </h1>
+          <p className="crm-page-subtitle">{meetings.length} meetings</p>
         </div>
         <div className="meeting-header-actions">
           {/* <button

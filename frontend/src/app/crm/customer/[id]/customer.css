@@ -9,22 +9,6 @@
   margin-bottom: 25px;
 }
 
-.customer-details-header h1 {
-  margin: 0;
-
-  color: #111827;
-  margin: 0;
-  font-size: 32px;
-  font-weight: 700;
-}
-
-.customer-details-header p {
-  margin-top: 8px;
-
-  color: #6b7280;
-  font-size: 15px;
-}
-
 .customer-info-section {
   display: flex;
   flex-direction: column;
@@ -769,10 +753,6 @@ table.activity-table th {
 /* Mobile */
 
 @media (max-width: 600px) {
-  .customer-details-header h1 {
-    font-size: 26px;
-  }
-
   .customer-info-item {
     flex: 1 1 100%;
   }
