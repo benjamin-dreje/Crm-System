@@ -54,7 +54,7 @@ async function handler(request, { params }) {
     if (cookies && cookies.length > 0) {
       cookies.forEach((cookie) => {
         res.headers.append("set-cookie", cookie);
-        console.log("🍪 Forward cookie:", cookie);
+        // console.log("🍪 Forward cookie:", cookie);
       });
     } else {
       // fallback במקרה שסביבת Node לא תומכת getSetCookie
@@ -62,7 +62,7 @@ async function handler(request, { params }) {
 
       if (setCookie) {
         res.headers.append("set-cookie", setCookie);
-        console.log("🍪 Forward cookie:", setCookie);
+        // console.log("🍪 Forward cookie:", setCookie);
       }
     }
 
