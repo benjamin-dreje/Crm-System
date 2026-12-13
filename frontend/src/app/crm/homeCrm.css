@@ -48,6 +48,7 @@
   flex-direction: column;
   gap: 0.12rem;
   text-align: right;
+  display: none;
 }
 
 .dashboard-welcome span {
