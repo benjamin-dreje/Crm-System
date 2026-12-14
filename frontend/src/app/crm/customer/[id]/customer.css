@@ -176,23 +176,20 @@
   gap: 10px;
 }
 button.cancel-btn-form {
-  background-color: rgba(255, 0, 0, 0.582);
-  padding: 10px;
-  border-radius: 10px;
-  border-style: none;
-  color: white;
-  width: 80px;
-  transition: background-color 0.3s ease;
+  border: 1px solid #b329067a;
+  background: #df867b1f;
+  color: #b32906;
+  padding: 12px 20px;
+  border-radius: 8px;
 }
 
 button.cancel-btn-form:hover {
-  cursor: pointer;
-  background-color: red;
-  padding: 10px;
-  border-radius: 10px;
-  border-style: none;
+  background: #b32c0b;
   color: white;
-  width: 80px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .status-badge {
