@@ -342,6 +342,11 @@ button.cancel-btn-form:hover {
     padding: 25px 15px;
   } */
 
+  .container-btn-form {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
   .customer-info-wrapper {
     flex-wrap: wrap;
   }
