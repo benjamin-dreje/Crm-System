@@ -177,6 +177,10 @@ export default function CustomerPage() {
     }));
   };
 
+  const handleClickCancelform = () => {
+    setIsEditing(false);
+  };
+
   // פונקציית השליחה החדשה להוספת Activity
   const handleAddActivitySubmit = async (e) => {
     e.preventDefault();
@@ -208,13 +212,18 @@ export default function CustomerPage() {
         </div>
 
         {isEditing ? (
-          <button
-            className="save-btn"
-            onClick={handleSave}
-            disabled={isUpdating}
-          >
-            {isUpdating ? "Saving..." : "Save Changes"}
-          </button>
+          <div className="container-btn-form">
+            <button
+              className="save-btn"
+              onClick={handleSave}
+              disabled={isUpdating}
+            >
+              {isUpdating ? "Saving..." : "Save Changes"}
+            </button>
+            <button className="cancel-btn-form" onClick={handleClickCancelform}>
+              X
+            </button>
+          </div>
         ) : (
           <button className="save-btn" onClick={handleEdit}>
             Edit Customer

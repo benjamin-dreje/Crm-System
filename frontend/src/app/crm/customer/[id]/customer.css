@@ -171,6 +171,29 @@
 
   color: #ef4444;
 }
+.container-btn-form {
+  display: flex;
+  gap: 10px;
+}
+button.cancel-btn-form {
+  background-color: rgba(255, 0, 0, 0.582);
+  padding: 10px;
+  border-radius: 10px;
+  border-style: none;
+  color: white;
+  width: 80px;
+  transition: background-color 0.3s ease;
+}
+
+button.cancel-btn-form:hover {
+  cursor: pointer;
+  background-color: red;
+  padding: 10px;
+  border-radius: 10px;
+  border-style: none;
+  color: white;
+  width: 80px;
+}
 
 .status-badge {
   appearance: base-select;
