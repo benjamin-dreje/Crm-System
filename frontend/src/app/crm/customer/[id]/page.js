@@ -40,6 +40,7 @@ export default function CustomerPage() {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(null);
   const [currentTime, setCurrentTime] = useState(null);
+  const [activeMobileSection, setActiveMobileSection] = useState("customer");
 
   // States חדשים לטיפול בהוספת Activity בלבד
   const [showAddActivity, setShowAddActivity] = useState(false);
@@ -73,8 +74,18 @@ export default function CustomerPage() {
         new Date(meeting.date).getTime() > currentTime,
     )
     .sort((first, second) => new Date(first.date) - new Date(second.date))[0];
+  const customerName =
+    [customer.firstName, customer.lastName].filter(Boolean).join(" ") ||
+    "Customer";
+  const customerInitials =
+    [customer.firstName, customer.lastName]
+      .filter(Boolean)
+      .map((name) => name[0])
+      .join("")
+      .toUpperCase() || "C";
 
   const handleEdit = () => {
+    setActiveMobileSection("customer");
     setFormData({
       firstName: customer.firstName || "",
       lastName: customer.lastName || "",
@@ -210,30 +221,78 @@ export default function CustomerPage() {
             Manage customer information add activity , update and close deals
           </p>
         </div>
-
-        {isEditing ? (
-          <div className="container-btn-form">
-            <button
-              className="save-btn"
-              onClick={handleSave}
-              disabled={isUpdating}
-            >
-              {isUpdating ? "Saving..." : "Save Changes"}
-            </button>
-            <button className="cancel-btn-form" onClick={handleClickCancelform}>
-              X
-            </button>
-          </div>
-        ) : (
-          <button className="save-btn" onClick={handleEdit}>
-            Edit Customer
-          </button>
-        )}
       </div>
+      <nav className="customer-mobile-section-nav" aria-label="Customer sections">
+        <button
+          type="button"
+          className={`customer-mobile-tab${activeMobileSection === "customer" ? " is-active" : ""}`}
+          aria-pressed={activeMobileSection === "customer"}
+          disabled={isEditing}
+          onClick={() => setActiveMobileSection("customer")}
+        >
+          Customer
+        </button>
+        <button
+          type="button"
+          className={`customer-mobile-tab${activeMobileSection === "meetings" ? " is-active" : ""}`}
+          aria-pressed={activeMobileSection === "meetings"}
+          disabled={isEditing}
+          onClick={() => setActiveMobileSection("meetings")}
+        >
+          Meetings
+        </button>
+        <button
+          type="button"
+          className={`customer-mobile-tab${activeMobileSection === "history" ? " is-active" : ""}`}
+          aria-pressed={activeMobileSection === "history"}
+          disabled={isEditing}
+          onClick={() => setActiveMobileSection("history")}
+        >
+          History
+        </button>
+      </nav>
       <div className="customer-info-section">
-        <div className="customer-card-page ">
-          <div className="section-title">
-            <h2>Customer Information</h2>
+        <div
+          className={`customer-card-page customer-mobile-panel${activeMobileSection === "customer" ? " is-active" : ""}`}
+        >
+          <div className="customer-info-card-header">
+            <div className="section-title">
+              <h2>Customer Information</h2>
+            </div>
+            <div className="customer-info-card-actions">
+              {isEditing ? (
+                <>
+                  <button
+                    className="save-btn"
+                    onClick={handleSave}
+                    disabled={isUpdating}
+                  >
+                    {isUpdating ? "Saving..." : "Save Changes"}
+                  </button>
+                  <button
+                    className="cancel-btn-form"
+                    onClick={handleClickCancelform}
+                    aria-label="Cancel editing"
+                    title="Cancel editing"
+                  >
+                    X
+                  </button>
+                </>
+              ) : (
+                <button className="save-btn" onClick={handleEdit}>
+                  Edit Customer
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="customer-profile-summary">
+            <div className="customer-profile-avatar" aria-hidden="true">
+              {customerInitials}
+            </div>
+            <div className="customer-profile-identity">
+              <h3>{customerName}</h3>
+              <p>{customer.email || customer.phone || "Customer profile"}</p>
+            </div>
           </div>
           <div className="customer-info-wrapper">
             <div className="customer-info-item">
@@ -385,7 +444,9 @@ export default function CustomerPage() {
           </div>
         </div>
 
-        <section className="customer-meetings-section">
+        <section
+          className={`customer-meetings-section customer-mobile-panel${activeMobileSection === "meetings" ? " is-active" : ""}`}
+        >
           <div className="customer-meetings-header">
             <h2>Meetings</h2>
             <div className="customer-meeting-actions">
@@ -451,7 +512,9 @@ export default function CustomerPage() {
           </div>
         </section>
 
-        <div className="customer-activities">
+        <div
+          className={`customer-activities customer-mobile-panel${activeMobileSection === "history" ? " is-active" : ""}`}
+        >
           <div className="header-activity">
             <div className="title-activity">
               <h2>Customer Activity</h2>

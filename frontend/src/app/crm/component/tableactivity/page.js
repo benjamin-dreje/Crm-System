@@ -88,7 +88,7 @@ export default function TableActivity({
 
   return (
     <tr style={{ opacity: isUpdatingStatus ? 0.6 : 1 }}>
-      <td className="createdAt">
+      <td className="createdAt" data-label="Date">
         {customer?.createdAt ? (
           <>
             <div>
@@ -107,12 +107,13 @@ export default function TableActivity({
       </td>
 
       {/* בחירת סטטוס */}
-      <td>
+      <td data-label="Status">
         <select
           value={pendingStatus || status}
           onChange={handleStatusChange}
           disabled={isUpdatingStatus}
           className={`status-badge ${pendingStatus || status}`}
+          aria-label="Activity status"
         >
           {!availableStatuses.some((s) => s.value === status) && status && (
             <option value={status}>{status}</option>
@@ -126,15 +127,17 @@ export default function TableActivity({
         </select>
       </td>
 
-      <td className="customer-name">
+      <td className="customer-name" data-label="Customer">
         {`${customer?.customerId?.firstName ?? ""} ${
           customer?.customerId?.lastName ?? ""
         }`.trim() || "-"}
       </td>
 
-      <td className="notes-cell">{customer?.notes ?? "-"}</td>
+      <td className="notes-cell" data-label="Notes">
+        {customer?.notes ?? "-"}
+      </td>
 
-      <td className="notes-cell">
+      <td className="notes-cell" data-label="Performed by">
         {customer?.performedBy ?? "-"}
 
         {/* 🔧 המודאל מוכנס ישירות בתוך ה-td כדי למנוע את השגיאה ב-tbody */}
