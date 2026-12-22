@@ -359,7 +359,11 @@ export default function CustomersPage() {
             <button onClick={handelNextButton}>next</button>
           </div>
 
-          <div className="displayPageForUser">1-10</div>
+          <div className="displayPageForUser">
+            <h4>1</h4>
+            <p>-</p>
+            <p>10</p>
+          </div>
         </div>
       </div>
 
