@@ -411,6 +411,7 @@
   align-content: center;
   gap: 20px;
   padding: 10px;
+  display: none;
 }
 .buttonContainerBA > button {
   background-color: white;
