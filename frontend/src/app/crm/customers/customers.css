@@ -409,7 +409,7 @@
   justify-content: flex-start;
   align-items: center;
   align-content: center;
-  gap: 20px;
+  gap: 18px;
   padding: 10px;
   display: none;
 }
@@ -454,6 +454,7 @@
     align-content: center;
     gap: 20px;
     padding: 10px;
+    display: none;
   }
   .form-container {
     flex-direction: column;
