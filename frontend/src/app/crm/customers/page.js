@@ -129,6 +129,13 @@ export default function CustomersPage() {
     }
   };
 
+  const handelPreviousButton = () => {
+    console.log("Previous was clicked");
+  };
+
+  const handelNextButton = () => {
+    console.log("next was clicked");
+  };
   // ---------------------------------------------------------------------------
   // 1. מסך טופס הוספת לקוח
   // ---------------------------------------------------------------------------
@@ -348,8 +355,8 @@ export default function CustomersPage() {
 
         <div className="buttonNextAndAfter">
           <div className="buttonContainerBA">
-            <button>Previous </button>
-            <button>next</button>
+            <button onClick={handelPreviousButton}>Previous </button>
+            <button onClick={handelNextButton}>next</button>
           </div>
 
           <div className="displayPageForUser">1-10</div>
