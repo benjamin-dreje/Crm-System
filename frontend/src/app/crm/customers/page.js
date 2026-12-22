@@ -314,33 +314,46 @@ export default function CustomersPage() {
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
-
-      <div className="customer-status-filters" aria-label="Filter customers by status">
-        <button
-          type="button"
-          className={`customer-status-filter${selectedStatus === "all" ? " active" : ""}`}
-          aria-pressed={selectedStatus === "all"}
-          onClick={() => setSelectedStatus("all")}
+      <div className="filterAndGroup">
+        <div
+          className="customer-status-filters"
+          aria-label="Filter customers by status"
         >
-          All <span>{customers.length}</span>
-        </button>
-        {customerStatuses.map(({ value, label }) => {
-          const count = customers.filter(
-            (cust) => (cust.status ?? "lead").toLowerCase() === value,
-          ).length;
+          <button
+            type="button"
+            className={`customer-status-filter${selectedStatus === "all" ? " active" : ""}`}
+            aria-pressed={selectedStatus === "all"}
+            onClick={() => setSelectedStatus("all")}
+          >
+            All <span>{customers.length}</span>
+          </button>
+          {customerStatuses.map(({ value, label }) => {
+            const count = customers.filter(
+              (cust) => (cust.status ?? "lead").toLowerCase() === value,
+            ).length;
 
-          return (
-            <button
-              type="button"
-              className={`customer-status-filter${selectedStatus === value ? " active" : ""}`}
-              aria-pressed={selectedStatus === value}
-              key={value}
-              onClick={() => setSelectedStatus(value)}
-            >
-              {label} <span>{count}</span>
-            </button>
-          );
-        })}
+            return (
+              <button
+                type="button"
+                className={`customer-status-filter${selectedStatus === value ? " active" : ""}`}
+                aria-pressed={selectedStatus === value}
+                key={value}
+                onClick={() => setSelectedStatus(value)}
+              >
+                {label} <span>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="buttonNextAndAfter">
+          <div className="buttonContainerBA">
+            <button>next</button>
+            <button>Previous </button>
+          </div>
+
+          <div className="displayPageForUser">1-10</div>
+        </div>
       </div>
 
       {/* כרטיסיות */}
