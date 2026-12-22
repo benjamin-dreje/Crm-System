@@ -348,8 +348,8 @@ export default function CustomersPage() {
 
         <div className="buttonNextAndAfter">
           <div className="buttonContainerBA">
-            <button>next</button>
             <button>Previous </button>
+            <button>next</button>
           </div>
 
           <div className="displayPageForUser">1-10</div>

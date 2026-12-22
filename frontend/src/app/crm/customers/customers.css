@@ -412,6 +412,28 @@
   gap: 20px;
   padding: 10px;
 }
+.buttonContainerBA > button {
+  background-color: white;
+  border: 1px solid #80808038;
+  padding: 9px 14px;
+  border-radius: 10px;
+  margin-right: 5px;
+  /* display: flex; */
+  /* gap: 5px; */
+  color: #4b5563;
+}
+
+.buttonContainerBA > button:hover {
+  background-color: white;
+  border: 1px solid #2563eb;
+  padding: 9px 14px;
+  border-radius: 10px;
+  margin-right: 5px;
+  /* display: flex; */
+  /* gap: 5px; */
+  color: #2563eb;
+  cursor: pointer;
+}
 
 /* Responsive */
 
